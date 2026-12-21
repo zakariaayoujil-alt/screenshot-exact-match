@@ -3,7 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { Container, EmptyState, PageTitle, PublicationCard } from "@/components/site/parts";
+import { Container, EmptyState, PageHero, PublicationCard, publicationGrid } from "@/components/site/parts";
+import { media } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 import { publicationsQuery, type Publication } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
@@ -29,14 +30,14 @@ export const Route = createFileRoute("/discover/")({
   notFoundComponent: RouteNotFound,
 });
 
-const PAGE = 6;
+const PAGE = 8;
 
 function Library({ items }: { items: readonly Publication[] }) {
   const { t } = useI18n();
   const [visible, setVisible] = useState(PAGE);
-  const [lead, second, third, ...rest] = items.slice(0, visible);
+  const shown = items.slice(0, visible);
 
-  if (!lead) {
+  if (shown.length === 0) {
     return (
       <div className="mt-14">
         <EmptyState title={t.discover.empty} hint={t.discover.emptyHint}>
@@ -50,20 +51,11 @@ function Library({ items }: { items: readonly Publication[] }) {
 
   return (
     <>
-      <div className="mt-14 grid gap-x-12 gap-y-14 lg:grid-cols-12">
-        <PublicationCard publication={lead} size="lg" className="lg:col-span-7" />
-        <div className="grid content-start gap-12 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:border-l lg:border-border lg:pl-12">
-          {second && <PublicationCard publication={second} />}
-          {third && <PublicationCard publication={third} />}
-        </div>
+      <div className={cn(publicationGrid, "mt-12")}>
+        {shown.map((p) => (
+          <PublicationCard key={p.id} publication={p} />
+        ))}
       </div>
-      {rest.length > 0 && (
-        <div className="mt-16 grid gap-x-8 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p) => (
-            <PublicationCard key={p.id} publication={p} />
-          ))}
-        </div>
-      )}
       {items.length > visible && (
         <div className="mt-16 flex justify-center">
           <Button variant="outline" size="lg" onClick={() => setVisible((v) => v + PAGE)}>
@@ -82,11 +74,11 @@ function Discover() {
   const shown = category ? all.filter((p) => p.category === category) : all;
 
   return (
-    <Container className="pb-20 lg:pb-28">
-      <PageTitle title={t.discover.title} lead={t.discover.intro} align="center" />
-
-      <nav aria-label={t.nav.discover} className="-mx-5 overflow-x-auto border-y border-foreground/30 px-5">
-        <ul className="flex min-w-max justify-start gap-1 lg:justify-center">
+    <>
+      <PageHero image={media.darkTexture} eyebrow={t.discover.eyebrow} title={t.discover.title} lead={t.discover.intro} />
+      <Container className="pb-20 pt-4 lg:pb-28">
+      <nav aria-label={t.nav.discover} className="-mx-5 overflow-x-auto px-5">
+        <ul className="flex min-w-max justify-start gap-1 border-b border-border">
           {([undefined, ...PUBLICATION_CATEGORIES] as const).map((c) => {
             const active = c === category;
             return (
@@ -96,8 +88,8 @@ function Discover() {
                   search={c ? { category: c } : {}}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-13 items-center px-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors",
-                    active ? "text-gold" : "text-muted-foreground hover:text-foreground",
+                    "-mb-px flex min-h-12 items-center border-b-2 px-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors first:pl-0",
+                    active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {t.discover.categories[c ?? "all"]}
@@ -109,6 +101,7 @@ function Discover() {
       </nav>
 
       <Library key={category ?? "all"} items={shown} />
-    </Container>
+      </Container>
+    </>
   );
 }

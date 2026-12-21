@@ -74,9 +74,9 @@ function ProductPage() {
         {t.shop.backToShop}
       </Link>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-20">
-        <div>
-          <div className="overflow-hidden bg-card">
+      <div className="mt-6 grid gap-10 md:grid-cols-[5fr_6fr] lg:gap-20">
+        <div className="mx-auto w-full max-w-sm md:max-w-md">
+          <div className="overflow-hidden border border-border bg-card">
             {image && (
               <img
                 src={image}
@@ -84,7 +84,7 @@ function ProductPage() {
                 fetchPriority="high"
                 width={864}
                 height={1152}
-                className="mx-auto aspect-[3/4] max-h-[82svh] w-full object-cover"
+                className="aspect-[3/4] w-full object-cover"
               />
             )}
           </div>
@@ -97,7 +97,7 @@ function ProductPage() {
                     onClick={() => setImageIndex(i)}
                     aria-label={`${t.common.photo} ${i + 1}`}
                     aria-pressed={i === imageIndex}
-                    className={cn("block size-20 overflow-hidden border", i === imageIndex ? "border-gold" : "border-border")}
+                    className={cn("block size-16 overflow-hidden border", i === imageIndex ? "border-gold" : "border-border")}
                   >
                     <img src={src} alt="" loading="lazy" className="size-full object-cover" />
                   </button>
@@ -107,7 +107,7 @@ function ProductPage() {
           )}
         </div>
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="md:sticky md:top-28 md:self-start">
           <p className="eyebrow text-gold">{t.shop.categories[product.category as keyof typeof t.shop.categories] ?? product.category}</p>
           <h1 className="mt-4 text-3xl leading-tight uppercase lg:text-4xl">{name}</h1>
           <p className="mt-4 text-2xl font-medium">{formatPrice(product.price_mad, t.common.currency)}</p>

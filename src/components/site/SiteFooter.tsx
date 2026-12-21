@@ -15,12 +15,15 @@ export function SiteFooter() {
   const { data: settings } = useQuery(settingsQuery);
 
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <footer className="border-t border-border bg-cover bg-center" style={{ backgroundImage: `url(${media.darkTexture})` }}>
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <div className="flex flex-col items-center gap-8 py-12 lg:flex-row lg:justify-between">
-          <Link to="/" className="flex items-center gap-3" aria-label={t.brand.name}>
-            <img src={media.masksLogo} alt="" width={40} height={40} loading="lazy" className="size-10" />
-            <span className="font-display text-sm tracking-[0.2em] uppercase">{t.brand.name}</span>
+          <Link to="/" className="flex items-center gap-4" aria-label={t.brand.name}>
+            <img src={media.masksLogo} alt="" width={48} height={48} loading="lazy" className="size-12" />
+            <span>
+              <span className="block font-display text-base tracking-[0.2em] uppercase">{t.brand.name}</span>
+              <span className="mt-1 block font-display text-xs tracking-[0.12em] text-gold">{t.brand.slogan}</span>
+            </span>
           </Link>
           <nav aria-label={t.footer.explore}>
             <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1">

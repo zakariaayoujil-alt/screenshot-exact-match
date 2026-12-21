@@ -105,8 +105,8 @@ function EventPage() {
         <ArrowLeft aria-hidden="true" className="size-4" />
         {t.events.back}
       </Link>
-      <div className="mt-6 grid gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
-        <div className="overflow-hidden bg-card lg:sticky lg:top-28 lg:self-start">
+      <div className="mt-6 grid gap-12 md:grid-cols-[4fr_7fr] lg:gap-20">
+        <div className="mx-auto w-full max-w-xs overflow-hidden bg-card shadow-stage md:sticky md:top-28 md:max-w-none md:self-start">
           {event.poster_url && <img src={event.poster_url} alt="" fetchPriority="high" className="w-full object-cover" />}
         </div>
         <div>
@@ -116,7 +116,7 @@ function EventPage() {
             </span>
             <span>{t.events.domain[event.domain as keyof typeof t.events.domain] ?? event.domain}</span>
           </p>
-          <h1 className="mt-5 text-4xl leading-[1.1] uppercase sm:text-5xl lg:text-6xl">{pick(locale, event.title, event.title_fr)}</h1>
+          <h1 className="mt-5 text-3xl leading-[1.15] uppercase sm:text-4xl lg:text-5xl">{pick(locale, event.title, event.title_fr)}</h1>
           <dl className="mt-10 grid grid-cols-[auto_1fr] gap-x-10 gap-y-4 border-y border-border py-7 text-sm">
             <dt className="eyebrow self-center text-muted-foreground">{t.events.date}</dt>
             <dd className="text-base">{date ?? t.events.dateTbc}</dd>

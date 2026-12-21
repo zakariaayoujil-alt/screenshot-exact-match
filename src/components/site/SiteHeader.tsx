@@ -161,7 +161,7 @@ export function SiteHeader() {
         clear ? "border-transparent bg-transparent" : "border-border bg-background/95 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-6 px-5 lg:h-20 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-5 lg:h-20 lg:px-10">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label={t.brand.name}>
           <img src={media.masksLogo} alt="" width={44} height={44} className="size-9 lg:size-10" />
           <span className="font-display text-[0.8rem] leading-[1.15] tracking-[0.2em] uppercase lg:text-[0.9rem]">

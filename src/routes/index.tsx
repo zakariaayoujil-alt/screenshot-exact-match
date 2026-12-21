@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowDown } from "lucide-react";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { ArrowLink, Container, ProductCard, PublicationCard } from "@/components/site/parts";
+import { ArrowLink, Container, ProductCard, PublicationCard, SectionHeading } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { media } from "@/lib/assets";
 import { featuredProducts, productsQuery, publicationsQuery } from "@/lib/data";
@@ -33,12 +32,12 @@ function Home() {
   const { data: products } = useSuspenseQuery(productsQuery);
   const { data: publications } = useSuspenseQuery(publicationsQuery);
   const featured = featuredProducts(products);
-  const [first, second, third] = publications;
+  const stories = publications.slice(0, 3);
 
   return (
     <>
-      {/* The empty stage: name, slogan, one way in */}
-      <section className="relative isolate -mt-16 flex min-h-svh flex-col justify-end overflow-hidden lg:-mt-20">
+      {/* The empty stage under a single light: name, slogan, one way in */}
+      <section className="relative isolate -mt-16 flex min-h-svh items-center overflow-hidden lg:-mt-20">
         <img
           src={media.stageSpotlight}
           alt=""
@@ -48,35 +47,37 @@ function Home() {
           className="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-scrim-hero" />
-        <Container className="pb-10 lg:pb-14">
-          <h1 className="rise-in text-[clamp(3.4rem,8.6vw,8.5rem)] leading-[0.95] uppercase sm:whitespace-nowrap">
-            Teatro <br className="sm:hidden" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-scrim-bottom" />
+        <Container className="pb-20 pt-32">
+          <p className="eyebrow rise-in flex items-center gap-3 text-gold">
+            <span aria-hidden="true" className="h-px w-10 bg-gold/70" />
+            {t.home.eyebrow}
+          </p>
+          <h1 className="rise-in mt-7 text-[clamp(2.75rem,8.5vw,6.75rem)] leading-[0.98] uppercase [animation-delay:120ms]">
+            Teatro
+            <br />
             Del Alma
           </h1>
-          <div className="rise-in mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-foreground/25 pt-6 [animation-delay:200ms]">
-            <p className="font-display text-lg tracking-[0.08em] sm:text-2xl">
-              One Soul. <span className="text-ember">Many Expressions.</span>
-            </p>
-            <a href="#collection" className="group inline-flex min-h-11 items-center gap-4 text-xs font-medium uppercase tracking-[0.32em] transition-colors hover:text-gold">
-              {t.home.explore}
-              <span className="flex size-11 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-gold">
-                <ArrowDown aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-              </span>
-            </a>
+          <p className="rise-in mt-7 font-display text-xl tracking-[0.06em] [animation-delay:240ms] sm:text-2xl lg:text-3xl">
+            One Soul. <span className="text-ember">Many Expressions.</span>
+          </p>
+          <div className="rise-in mt-10 [animation-delay:360ms]">
+            <Button asChild size="lg">
+              <a href="#collection">{t.home.explore}</a>
+            </Button>
           </div>
         </Container>
       </section>
 
       {featured.length > 0 && (
-        <section id="collection" className="scroll-mt-20 py-24 lg:py-32">
+        <section id="collection" className="scroll-mt-20 py-20 lg:py-24">
           <Container>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-4xl leading-none uppercase sm:text-5xl lg:text-6xl">{t.home.collectionTitle}</h2>
+            <SectionHeading eyebrow={t.shop.eyebrow} title={t.home.collectionTitle}>
               <Link to="/shop" className="text-foreground transition-colors hover:text-gold">
                 <ArrowLink>{t.home.collectionCta}</ArrowLink>
               </Link>
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
+            </SectionHeading>
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
               {featured.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -85,42 +86,51 @@ function Home() {
         </section>
       )}
 
-      {first && (
-        <section className="border-t border-border py-24 lg:py-32">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-4xl leading-none uppercase sm:text-5xl lg:text-6xl">{t.home.worldTitle}</h2>
-              <Link to="/discover" className="text-foreground transition-colors hover:text-gold">
+      {stories.length > 0 && (
+        <section className="border-t border-border bg-card py-20 lg:py-24">
+          <Container className="grid gap-12 lg:grid-cols-4 lg:gap-8">
+            <div>
+              <p className="eyebrow flex items-center gap-3 text-gold">
+                <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+                {t.discover.eyebrow}
+              </p>
+              <h2 className="mt-4 text-3xl leading-tight uppercase sm:text-4xl">{t.home.worldTitle}</h2>
+              <Link to="/discover" className="mt-8 inline-block text-foreground transition-colors hover:text-gold">
                 <ArrowLink>{t.home.worldCta}</ArrowLink>
               </Link>
             </div>
-            <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
-              <PublicationCard publication={first} className="sm:col-span-2 lg:col-span-5" />
-              {second && <PublicationCard publication={second} className="lg:col-span-4 lg:mt-28" />}
-              {third && <PublicationCard publication={third} className="lg:col-span-3 lg:mt-12" />}
+            <div className="grid gap-y-7 sm:grid-cols-3 sm:gap-x-6 lg:col-span-3 lg:gap-x-8">
+              {stories.map((p) => (
+                <PublicationCard key={p.id} publication={p} />
+              ))}
             </div>
           </Container>
         </section>
       )}
 
       {/* One image, one line, one door */}
-      <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden">
-        <img
-          src={media.candleHall}
-          alt=""
-          loading="lazy"
-          width={1200}
-          height={1600}
-          className="absolute inset-0 -z-20 size-full object-cover object-[center_62%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/55" />
-        <Container className="py-24 text-center">
-          <h2 className="text-5xl leading-none uppercase sm:text-7xl lg:text-8xl">{t.home.communityTitle}</h2>
-          <p className="mt-7 font-display text-base tracking-[0.14em] text-gold sm:text-lg">{t.home.communityLine}</p>
-          <div className="mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link to="/community">{t.home.communityCta}</Link>
-            </Button>
+      <section className="bg-cover bg-center" style={{ backgroundImage: `url(${media.darkTexture})` }}>
+        <Container className="grid items-center gap-12 py-20 sm:grid-cols-[2fr_3fr] lg:gap-24 lg:py-28">
+          <img
+            src={media.candleHall}
+            alt=""
+            loading="lazy"
+            width={1200}
+            height={1600}
+            className="mx-auto aspect-[3/4] w-full max-w-[15rem] object-cover shadow-stage sm:max-w-xs"
+          />
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-gold">
+              <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+              {t.nav.community}
+            </p>
+            <h2 className="mt-5 text-3xl leading-tight uppercase sm:text-4xl lg:text-5xl">{t.home.communityTitle}</h2>
+            <p className="mt-6 font-display text-base tracking-[0.12em] text-ember sm:text-lg">{t.home.communityLine}</p>
+            <div className="mt-10">
+              <Button asChild size="lg">
+                <Link to="/community">{t.home.communityCta}</Link>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

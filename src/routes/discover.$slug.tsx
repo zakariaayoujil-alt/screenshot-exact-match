@@ -44,13 +44,13 @@ function PublicationPage() {
           <ArrowLeft aria-hidden="true" className="size-4" />
           {t.discover.back}
         </Link>
-        <header className="mt-8 grid gap-10 md:grid-cols-[5fr_4fr] md:items-end">
+        <header className="mt-8 grid gap-10 md:grid-cols-[3fr_2fr] md:items-start md:gap-16">
           <div>
             <p className="eyebrow flex flex-wrap gap-x-3 gap-y-1 text-gold">
               {t.discover.categories[pub.category as keyof typeof t.discover.categories] ?? pub.category}
               {date && <span className="text-muted-foreground">{date}</span>}
             </p>
-            <h1 className="mt-5 text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">{title}</h1>
+            <h1 className="mt-5 text-3xl leading-[1.15] sm:text-4xl lg:text-5xl">{title}</h1>
             {body && <p className="mt-8 max-w-prose whitespace-pre-line text-lg leading-relaxed text-foreground/85">{body}</p>}
           </div>
           {pub.video_url ? (
@@ -59,13 +59,13 @@ function PublicationPage() {
               playsInline
               preload="none"
               poster={pub.cover_url ?? undefined}
-              className="mx-auto aspect-[9/16] max-h-[70svh] w-full max-w-sm bg-card object-cover"
+              className="mx-auto aspect-[9/16] w-full max-w-[16rem] bg-card object-cover shadow-stage"
             >
               <source src={pub.video_url} type="video/mp4" />
             </video>
           ) : (
             pub.cover_url && (
-              <img src={pub.cover_url} alt="" fetchPriority="high" className="aspect-[4/5] w-full bg-card object-cover" />
+              <img src={pub.cover_url} alt="" fetchPriority="high" className="mx-auto aspect-[3/4] w-full max-w-xs bg-card object-cover shadow-stage md:max-w-sm" />
             )
           )}
         </header>
@@ -118,7 +118,7 @@ function PublicationPage() {
       {more.length > 0 && (
         <Container className="mt-20 border-t border-border py-16 lg:mt-28">
           <h2 className="text-2xl uppercase lg:text-3xl">{t.discover.more}</h2>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-y-7 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-8">
             {more.map((p) => (
               <PublicationCard key={p.id} publication={p} />
             ))}

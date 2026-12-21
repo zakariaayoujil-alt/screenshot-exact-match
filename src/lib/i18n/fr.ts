@@ -77,6 +77,7 @@ export const fr: Dictionary = {
     slug: "Utilisez uniquement des minuscules, des chiffres et des tirets.",
   },
   home: {
+    eyebrow: "Théâtre · Musique · Mode · Culture",
     explore: "Explorer",
     collectionTitle: "La Collection",
     collectionCta: "Découvrir la boutique",

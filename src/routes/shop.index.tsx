@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { Container, EmptyState, PageTitle, ProductCard } from "@/components/site/parts";
+import { Container, EmptyState, PageHero, ProductCard } from "@/components/site/parts";
+import { media } from "@/lib/assets";
 import { productsQuery } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/permissions";
@@ -37,10 +38,11 @@ function Shop() {
   const shown = category ? products.filter((p) => p.category === category) : products;
 
   return (
-    <Container className="pb-20 lg:pb-28">
-      <PageTitle title={t.nav.shop} lead={t.shop.intro} />
+    <>
+      <PageHero image={media.darkTexture} eyebrow={t.shop.eyebrow} title={t.shop.title} lead={t.shop.intro} />
+      <Container className="pb-20 pt-4 lg:pb-28">
         <nav aria-label={t.nav.shop} className="-mx-5 overflow-x-auto px-5">
-          <ul className="flex min-w-max gap-2 border-b border-foreground/30">
+          <ul className="flex min-w-max gap-2 border-b border-border">
             {([undefined, ...PRODUCT_CATEGORIES] as const).map((c) => {
               const active = c === category;
               return (
@@ -67,12 +69,13 @@ function Shop() {
             <EmptyState title={t.shop.empty} hint={t.shop.emptyHint} />
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
             {shown.map((p, i) => (
               <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}
           </div>
         )}
-    </Container>
+      </Container>
+    </>
   );
 }

@@ -75,6 +75,7 @@ export const en = {
     slug: "Use lowercase letters, numbers and dashes only.",
   },
   home: {
+    eyebrow: "Theatre · Music · Fashion · Culture",
     explore: "Explore",
     collectionTitle: "The Collection",
     collectionCta: "Discover the shop",
