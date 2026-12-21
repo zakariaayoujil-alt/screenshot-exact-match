@@ -21,7 +21,7 @@ export const Route = createFileRoute("/discover/")({
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(publicationsQuery),
   head: () => ({
-    meta: seo("Discover", "The Theatro Del Alma journal: theatre, music, photography, poetry, interviews and community creations."),
+    meta: seo("Discover", "The Teatro Del Alma journal: theatre, music, photography, poetry, interviews and community creations."),
   }),
   component: Discover,
   errorComponent: RouteError,

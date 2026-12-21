@@ -1,4 +1,4 @@
-const SITE = "Theatro Del Alma";
+const SITE = "Teatro Del Alma";
 
 /** Title, description and share-card tags for one page. */
 export function seo(title: string, description: string, image?: string) {

@@ -18,8 +18,8 @@ export const Route = createFileRoute("/events/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(eventQuery(params.slug)),
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? seo(loaderData.title, loaderData.description || "An event by Theatro Del Alma.", loaderData.poster_url ?? undefined)
-      : [...seo("Events", "Events by Theatro Del Alma."), { name: "robots", content: "noindex" }],
+      ? seo(loaderData.title, loaderData.description || "An event by Teatro Del Alma.", loaderData.poster_url ?? undefined)
+      : [...seo("Events", "Events by Teatro Del Alma."), { name: "robots", content: "noindex" }],
   }),
   component: EventPage,
   errorComponent: RouteError,

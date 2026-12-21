@@ -64,7 +64,7 @@ export function SiteHeader() {
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label={t.brand.name}>
           <img src={media.masksLogo} alt="" width={44} height={44} className="size-9 lg:size-11" />
           <span className="font-display text-[0.8rem] leading-[1.15] tracking-[0.2em] uppercase lg:text-[0.95rem]">
-            Theatro
+            Teatro
             <br />
             Del Alma
           </span>

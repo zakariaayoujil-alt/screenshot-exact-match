@@ -12,7 +12,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/theatre")({
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(publicationsQuery), context.queryClient.ensureQueryData(eventsQuery)]),
-  head: () => ({ meta: seo("Theatre", "Theatre at Theatro Del Alma: sketches, performances, publications and events from the stage.") }),
+  head: () => ({ meta: seo("Theatre", "Theatre at Teatro Del Alma: sketches, performances, publications and events from the stage.") }),
   component: Theatre,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,

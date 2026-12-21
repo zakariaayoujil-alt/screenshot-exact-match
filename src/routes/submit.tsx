@@ -17,7 +17,7 @@ import { storagePath, submissionFileProblem } from "@/lib/uploads";
 
 export const Route = createFileRoute("/submit")({
   head: () => ({
-    meta: seo("Submit your creation", "Send your poetry, photography, music, theatre project, article or video to the Theatro Del Alma editors."),
+    meta: seo("Submit your creation", "Send your poetry, photography, music, theatre project, article or video to the Teatro Del Alma editors."),
   }),
   component: Submit,
 });

@@ -1,5 +1,5 @@
 export const en = {
-  brand: { name: "Theatro Del Alma", slogan: "One Soul. Many Expressions." },
+  brand: { name: "Teatro Del Alma", slogan: "One Soul. Many Expressions." },
   nav: {
     home: "Home",
     discover: "Discover",
@@ -65,7 +65,7 @@ export const en = {
   home: {
     eyebrow: "Theatre · Music · Fashion · Culture",
     lead: "A creative family and an independent artistic brand.",
-    cta: "Explore Theatro",
+    cta: "Explore Teatro",
     shopCta: "Shop the collection",
     collectionEyebrow: "The collection",
     collectionTitle: "Wear Your Expression",
@@ -90,7 +90,7 @@ export const en = {
   shop: {
     eyebrow: "Independent fashion",
     title: "Wear the Expression",
-    intro: "The first Theatro Del Alma collection. Cash on delivery in Morocco.",
+    intro: "The first Teatro Del Alma collection. Cash on delivery in Morocco.",
     categories: {
       all: "All",
       hoodies: "Hoodies",
@@ -160,7 +160,7 @@ export const en = {
   discover: {
     eyebrow: "The journal",
     title: "Discover",
-    intro: "Publications, photography and creations from the Theatro Del Alma family.",
+    intro: "Publications, photography and creations from the Teatro Del Alma family.",
     categories: {
       all: "All",
       theatre: "Theatre",
@@ -184,7 +184,7 @@ export const en = {
     eyebrow: "The stage",
     title: "Theatre",
     lead: "Mystery, emotion and the intensity of the stage.",
-    body: "Theatre is where Theatro Del Alma begins: a place to create, to perform and to share a moment with an audience. Rehearsals, sketches and performances are published here as they happen.",
+    body: "Theatre is where Teatro Del Alma begins: a place to create, to perform and to share a moment with an audience. Rehearsals, sketches and performances are published here as they happen.",
     onCamera: "On camera",
     onCameraBody: "A short sketch filmed during integration week.",
     playVideo: "Play video",
@@ -218,12 +218,12 @@ export const en = {
     publicationsEmpty: "No music publication yet.",
     events: "Music events",
     eventsEmpty: "No music event has been announced yet.",
-    ambience: "The oud you can hear on this site is the Theatro ambience. Press play, bottom left.",
+    ambience: "The oud you can hear on this site is the Teatro ambience. Press play, bottom left.",
   },
   events: {
     eyebrow: "Agenda",
     title: "Events",
-    intro: "Evenings, performances and gatherings organised by Theatro Del Alma.",
+    intro: "Evenings, performances and gatherings organised by Teatro Del Alma.",
     upcoming: "Upcoming",
     past: "Past events",
     none: "No upcoming event has been announced yet.",
@@ -252,7 +252,7 @@ export const en = {
     title: "One Soul. Many Expressions.",
     storyTitle: "Our Story",
     story:
-      "Theatro Del Alma is the theatre and music club of ENSA Fès, and an independent artistic brand. The project reaches beyond a local club: it sets out to build a creative family open to the world, where everyone can bring their talent and add to the happiness of others.",
+      "Teatro Del Alma is the theatre and music club of ENSA Fès, and an independent artistic brand. The project reaches beyond a local club: it sets out to build a creative family open to the world, where everyone can bring their talent and add to the happiness of others.",
     philosophyTitle: "Our Philosophy",
     philosophy: [
       "Expression and creative freedom",
@@ -284,7 +284,7 @@ export const en = {
   join: {
     eyebrow: "Membership",
     title: "Every Talent Has a Place",
-    intro: "Apply to join the Theatro Del Alma family. Applications are read by the club before any answer is given.",
+    intro: "Apply to join the Teatro Del Alma family. Applications are read by the club before any answer is given.",
     type: "Membership",
     types: {
       ensa: { title: "ENSA Member", body: "You are a member of the ENSA Fès club." },
@@ -384,7 +384,7 @@ export const en = {
     instagram: "Instagram",
   },
   player: {
-    label: "Theatro Ambience",
+    label: "Teatro Ambience",
     play: "Play ambient music",
     pause: "Pause ambient music",
     volume: "Volume",

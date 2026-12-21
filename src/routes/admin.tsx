@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { allowedAreas, type AdminArea } from "@/lib/permissions";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Dashboard | Theatro Del Alma" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Dashboard | Teatro Del Alma" }, { name: "robots", content: "noindex" }] }),
   component: AdminLayout,
 });
 

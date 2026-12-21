@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/join")({
   head: () => ({
-    meta: seo("Join", "Apply to join Theatro Del Alma as an ENSA member, a student member or a global member."),
+    meta: seo("Join", "Apply to join Teatro Del Alma as an ENSA member, a student member or a global member."),
   }),
   component: Join,
 });

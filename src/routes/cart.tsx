@@ -11,7 +11,7 @@ import { formatPrice, pick, useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [...seo("Cart", "Your Theatro Del Alma cart."), { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Cart", "Your Teatro Del Alma cart."), { name: "robots", content: "noindex" }] }),
   component: CartPage,
 });
 

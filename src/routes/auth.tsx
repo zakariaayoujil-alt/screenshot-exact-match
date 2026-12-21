@@ -14,7 +14,7 @@ import { useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [...seo("Staff sign in", "Sign in for the Theatro Del Alma bureau and managers."), { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Staff sign in", "Sign in for the Teatro Del Alma bureau and managers."), { name: "robots", content: "noindex" }] }),
   component: AuthPage,
 });
 

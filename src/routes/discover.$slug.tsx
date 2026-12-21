@@ -14,8 +14,8 @@ export const Route = createFileRoute("/discover/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(publicationQuery(params.slug)),
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? seo(loaderData.title, loaderData.excerpt || "A publication from the Theatro Del Alma journal.", loaderData.cover_url ?? undefined)
-      : [...seo("Discover", "The Theatro Del Alma journal."), { name: "robots", content: "noindex" }],
+      ? seo(loaderData.title, loaderData.excerpt || "A publication from the Teatro Del Alma journal.", loaderData.cover_url ?? undefined)
+      : [...seo("Discover", "The Teatro Del Alma journal."), { name: "robots", content: "noindex" }],
   }),
   component: PublicationPage,
   errorComponent: RouteError,

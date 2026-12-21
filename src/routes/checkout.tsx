@@ -16,7 +16,7 @@ import { LAST_ORDER_KEY } from "@/lib/order";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [...seo("Checkout", "Complete your Theatro Del Alma order."), { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Checkout", "Complete your Teatro Del Alma order."), { name: "robots", content: "noindex" }] }),
   component: Checkout,
 });
 

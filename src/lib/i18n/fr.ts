@@ -1,7 +1,7 @@
 import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
-  brand: { name: "Theatro Del Alma", slogan: "One Soul. Many Expressions." },
+  brand: { name: "Teatro Del Alma", slogan: "One Soul. Many Expressions." },
   nav: {
     home: "Accueil",
     discover: "Découvrir",
@@ -67,7 +67,7 @@ export const fr: Dictionary = {
   home: {
     eyebrow: "Théâtre · Musique · Mode · Culture",
     lead: "Une famille créative et une marque artistique indépendante.",
-    cta: "Explorer Theatro",
+    cta: "Explorer Teatro",
     shopCta: "Voir la collection",
     collectionEyebrow: "La collection",
     collectionTitle: "Wear Your Expression",
@@ -92,7 +92,7 @@ export const fr: Dictionary = {
   shop: {
     eyebrow: "Mode indépendante",
     title: "Wear the Expression",
-    intro: "La première collection Theatro Del Alma. Paiement à la livraison au Maroc.",
+    intro: "La première collection Teatro Del Alma. Paiement à la livraison au Maroc.",
     categories: {
       all: "Tout",
       hoodies: "Hoodies",
@@ -162,7 +162,7 @@ export const fr: Dictionary = {
   discover: {
     eyebrow: "Le journal",
     title: "Découvrir",
-    intro: "Publications, photographies et créations de la famille Theatro Del Alma.",
+    intro: "Publications, photographies et créations de la famille Teatro Del Alma.",
     categories: {
       all: "Tout",
       theatre: "Théâtre",
@@ -186,7 +186,7 @@ export const fr: Dictionary = {
     eyebrow: "La scène",
     title: "Théâtre",
     lead: "Mystère, émotion et intensité scénique.",
-    body: "Le théâtre est le point de départ de Theatro Del Alma : un lieu pour créer, interpréter et partager un moment avec un public. Répétitions, sketchs et représentations sont publiés ici au fil de l'année.",
+    body: "Le théâtre est le point de départ de Teatro Del Alma : un lieu pour créer, interpréter et partager un moment avec un public. Répétitions, sketchs et représentations sont publiés ici au fil de l'année.",
     onCamera: "Face caméra",
     onCameraBody: "Un court sketch tourné pendant l'intégration.",
     playVideo: "Lire la vidéo",
@@ -220,12 +220,12 @@ export const fr: Dictionary = {
     publicationsEmpty: "Aucune publication musique pour le moment.",
     events: "Événements musique",
     eventsEmpty: "Aucun événement musique n'a encore été annoncé.",
-    ambience: "L'oud que vous pouvez écouter sur ce site est l'ambiance Theatro. Appuyez sur lecture, en bas à gauche.",
+    ambience: "L'oud que vous pouvez écouter sur ce site est l'ambiance Teatro. Appuyez sur lecture, en bas à gauche.",
   },
   events: {
     eyebrow: "Agenda",
     title: "Événements",
-    intro: "Soirées, représentations et rencontres organisées par Theatro Del Alma.",
+    intro: "Soirées, représentations et rencontres organisées par Teatro Del Alma.",
     upcoming: "À venir",
     past: "Événements passés",
     none: "Aucun événement à venir n'a encore été annoncé.",
@@ -254,7 +254,7 @@ export const fr: Dictionary = {
     title: "One Soul. Many Expressions.",
     storyTitle: "Notre histoire",
     story:
-      "Theatro Del Alma est le club de théâtre et de musique de l'ENSA Fès, et une marque artistique indépendante. Le projet dépasse le cadre d'un club local : il ambitionne de construire une famille créative ouverte au monde, où chacun peut apporter son talent et contribuer au bonheur des autres.",
+      "Teatro Del Alma est le club de théâtre et de musique de l'ENSA Fès, et une marque artistique indépendante. Le projet dépasse le cadre d'un club local : il ambitionne de construire une famille créative ouverte au monde, où chacun peut apporter son talent et contribuer au bonheur des autres.",
     philosophyTitle: "Notre philosophie",
     philosophy: [
       "Expression et liberté créative",
@@ -286,7 +286,7 @@ export const fr: Dictionary = {
   join: {
     eyebrow: "Adhésion",
     title: "Chaque talent a sa place",
-    intro: "Demandez à rejoindre la famille Theatro Del Alma. Les demandes sont lues par le club avant toute réponse.",
+    intro: "Demandez à rejoindre la famille Teatro Del Alma. Les demandes sont lues par le club avant toute réponse.",
     type: "Adhésion",
     types: {
       ensa: { title: "Membre ENSA", body: "Vous êtes membre du club de l'ENSA Fès." },
@@ -386,7 +386,7 @@ export const fr: Dictionary = {
     instagram: "Instagram",
   },
   player: {
-    label: "Theatro Ambience",
+    label: "Teatro Ambience",
     play: "Lancer la musique d'ambiance",
     pause: "Mettre la musique en pause",
     volume: "Volume",

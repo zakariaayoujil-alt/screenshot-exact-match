@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
     ]),
   head: () => ({
     meta: seo(
-      "Theatro Del Alma",
+      "Teatro Del Alma",
       "One Soul. Many Expressions. A creative family and an independent artistic brand: theatre, music, fashion and culture.",
     ),
   }),
@@ -65,7 +65,7 @@ function Home() {
             {t.home.eyebrow}
           </p>
           <h1 className="rise-in mt-7 text-[clamp(2.6rem,9vw,7.5rem)] leading-[0.98] uppercase [animation-delay:120ms]">
-            Theatro
+            Teatro
             <br />
             Del Alma
           </h1>

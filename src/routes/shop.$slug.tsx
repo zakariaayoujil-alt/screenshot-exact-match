@@ -20,9 +20,9 @@ export const Route = createFileRoute("/shop/$slug")({
     meta: loaderData
       ? seo(
           `${loaderData.product.name}${loaderData.product.color ? `, ${loaderData.product.color}` : ""}`,
-          loaderData.product.description || "A piece from the Theatro Del Alma collection.",
+          loaderData.product.description || "A piece from the Teatro Del Alma collection.",
         )
-      : [...seo("Shop", "The Theatro Del Alma collection."), { name: "robots", content: "noindex" }],
+      : [...seo("Shop", "The Teatro Del Alma collection."), { name: "robots", content: "noindex" }],
   }),
   component: ProductPage,
   errorComponent: RouteError,

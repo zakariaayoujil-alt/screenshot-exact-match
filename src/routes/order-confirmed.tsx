@@ -8,7 +8,7 @@ import { LAST_ORDER_KEY, parsePlacedOrder, type PlacedOrder } from "@/lib/order"
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/order-confirmed")({
-  head: () => ({ meta: [...seo("Order received", "Your Theatro Del Alma order has been received."), { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Order received", "Your Teatro Del Alma order has been received."), { name: "robots", content: "noindex" }] }),
   component: OrderConfirmed,
 });
 

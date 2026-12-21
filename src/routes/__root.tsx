@@ -90,14 +90,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#101010" },
-      { title: "Theatro Del Alma | One Soul. Many Expressions." },
+      { title: "Teatro Del Alma | One Soul. Many Expressions." },
       {
         name: "description",
         content:
-          "Theatro Del Alma is a creative family and an independent artistic brand: theatre, music, fashion, culture and community.",
+          "Teatro Del Alma is a creative family and an independent artistic brand: theatre, music, fashion, culture and community.",
       },
-      { property: "og:site_name", content: "Theatro Del Alma" },
-      { property: "og:title", content: "Theatro Del Alma | One Soul. Many Expressions." },
+      { property: "og:site_name", content: "Teatro Del Alma" },
+      { property: "og:title", content: "Teatro Del Alma | One Soul. Many Expressions." },
       {
         property: "og:description",
         content:

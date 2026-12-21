@@ -23,7 +23,7 @@ export const Route = createFileRoute("/shop/")({
   head: () => ({
     meta: seo(
       "Shop",
-      "The first Theatro Del Alma collection: hoodies, T-shirts and caps. Cash on delivery in Morocco.",
+      "The first Teatro Del Alma collection: hoodies, T-shirts and caps. Cash on delivery in Morocco.",
     ),
   }),
   component: Shop,

@@ -11,7 +11,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/music")({
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(publicationsQuery), context.queryClient.ensureQueryData(eventsQuery)]),
-  head: () => ({ meta: seo("Music", "Music at Theatro Del Alma: oud, violin, keys and voice, played live at the club's evenings.") }),
+  head: () => ({ meta: seo("Music", "Music at Teatro Del Alma: oud, violin, keys and voice, played live at the club's evenings.") }),
   component: Music,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
