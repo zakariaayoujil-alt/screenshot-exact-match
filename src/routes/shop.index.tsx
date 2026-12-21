@@ -86,7 +86,7 @@ function Shop() {
             <EmptyState title={t.shop.empty} hint={t.shop.emptyHint} />
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:gap-x-8 xl:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:gap-x-6 xl:grid-cols-5">
             {shown.map((p, i) => (
               <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}

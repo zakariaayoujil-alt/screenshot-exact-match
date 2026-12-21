@@ -81,7 +81,7 @@ export function AmbiencePlayer() {
 
   return (
     <div
-      className="fixed bottom-4 left-4 z-30 flex h-12 items-center gap-1 border border-border bg-card/95 pl-1 pr-3 shadow-stage backdrop-blur-sm"
+      className="fixed bottom-4 left-4 z-30 flex h-12 items-center gap-1 border border-border bg-card/95 px-1 sm:pr-3 shadow-stage backdrop-blur-sm"
       onMouseEnter={() => setShowVolume(true)}
       onMouseLeave={() => setShowVolume(false)}
     >
@@ -95,7 +95,7 @@ export function AmbiencePlayer() {
       >
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
       </button>
-      <span className="eyebrow text-[0.625rem] text-muted-foreground">{t.player.label}</span>
+      <span className="eyebrow text-[0.625rem] text-muted-foreground max-sm:sr-only">{t.player.label}</span>
       <button
         type="button"
         onClick={() => setShowVolume((v) => !v)}
