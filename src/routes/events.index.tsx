@@ -53,7 +53,7 @@ function Events() {
     <>
       <PageHero image={media.darkTexture} eyebrow={t.events.eyebrow} title={t.events.title} lead={t.events.intro} />
       <Container className="pb-20 pt-10 lg:pb-28">
-      <section>
+      <section id="upcoming" className="scroll-mt-24">
         <h2 className={sectionTitle}>{t.events.upcoming}</h2>
         {upcoming.length === 0 ? (
           <p className="py-10 font-display text-xl text-muted-foreground lg:text-2xl">{t.events.none}</p>
@@ -63,7 +63,7 @@ function Events() {
       </section>
 
       {past.length > 0 && (
-        <section className="mt-14 border-t border-border pt-12">
+        <section id="past" className="mt-14 scroll-mt-24 border-t border-border pt-12">
           <h2 className={sectionTitle}>{t.events.past}</h2>
           <div className="mt-6 border-b border-border">{past.map((e) => <EventCard key={e.id} event={e} />)}</div>
         </section>

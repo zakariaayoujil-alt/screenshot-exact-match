@@ -4,7 +4,6 @@ import riadCourtyard from "@/assets/backgrounds/riad_courtyard.jpg.asset.json";
 import darkTexture from "@/assets/backgrounds/dark_texture.jpg.asset.json";
 import masksLogo from "@/assets/brand/theatro_masks_logo.png.asset.json";
 import ambience from "@/assets/audio/theatro_ambience.mp3.asset.json";
-import flatlay from "@/assets/products/collection_flatlay.jpg.asset.json";
 import reel from "@/assets/moments/integration_reel.mp4.asset.json";
 import reelPoster from "@/assets/moments/integration_reel_poster.jpg.asset.json";
 import m05 from "@/assets/moments/moment_05.jpg.asset.json";
@@ -39,7 +38,6 @@ export const media = {
   darkTexture: darkTexture.url,
   masksLogo: masksLogo.url,
   ambience: ambience.url,
-  flatlay: flatlay.url,
   reel: reel.url,
   reelPoster: reelPoster.url,
   guitarSinger: m05.url,

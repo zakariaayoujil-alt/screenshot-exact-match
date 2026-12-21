@@ -160,7 +160,7 @@ export function MediaUpload({
   onChange,
 }: {
   label: string;
-  folder: "products" | "publications" | "events";
+  folder: "publications" | "events";
   kind?: "image" | "video";
   multiple?: boolean;
   values: string[];

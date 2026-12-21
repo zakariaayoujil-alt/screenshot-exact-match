@@ -582,7 +582,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      place_order: { Args: { _customer: Json; _items: Json }; Returns: Json }
     }
     Enums: {
       app_role:

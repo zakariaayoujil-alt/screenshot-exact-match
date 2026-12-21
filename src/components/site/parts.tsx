@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import type { EventRow, Product, Publication } from "@/lib/data";
-import { formatDate, formatPrice, pick, useI18n } from "@/lib/i18n";
+import type { EventRow, Publication } from "@/lib/data";
+import { formatDate, pick, useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
@@ -96,42 +96,6 @@ export const sectionTitle = "text-2xl leading-tight uppercase lg:text-3xl";
 /** Publications always sit in the same grid, so their pictures keep one size across the site. */
 export const publicationGrid = "grid gap-y-7 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-8";
 
-export function ProductCard({ product, priority = false, className }: { product: Product; priority?: boolean; className?: string }) {
-  const { t, locale } = useI18n();
-  const image = product.images[0];
-  const soldOut = product.stock !== null && product.stock <= 0;
-  return (
-    <Link
-      to="/shop/$slug"
-      params={{ slug: product.slug }}
-      className={cn("group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold", className)}
-    >
-      <div className="relative aspect-[3/4] overflow-hidden border border-border bg-card">
-        {image && (
-          <img
-            src={image}
-            alt={`${pick(locale, product.name, product.name_fr)}${product.color ? `, ${pick(locale, product.color, product.color_fr)}` : ""}`}
-            loading={priority ? "eager" : "lazy"}
-            width={864}
-            height={1152}
-            className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        )}
-        {soldOut && (
-          <span className="eyebrow absolute left-3 top-3 bg-background/90 px-3 py-1.5 text-foreground">{t.shop.outOfStock}</span>
-        )}
-      </div>
-      <div className="mt-4">
-        <h3 className="font-sans text-sm font-medium tracking-normal text-foreground transition-colors group-hover:text-gold">{pick(locale, product.name, product.name_fr)}</h3>
-        <p className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-          <span className="min-w-0 truncate">{product.color ? pick(locale, product.color, product.color_fr) : ""}</span>
-          <span className="shrink-0 text-sm font-medium text-gold">{formatPrice(product.price_mad, t.common.currency)}</span>
-        </p>
-      </div>
-    </Link>
-  );
-}
-
 export function PublicationCard({ publication, className }: { publication: Publication; className?: string }) {
   const { t, locale } = useI18n();
   const title = pick(locale, publication.title, publication.title_fr);
@@ -195,11 +159,3 @@ export function EmptyState({ title, hint, children }: { title: string; hint?: st
     </div>
   );
 }
-
-export function DeliveryValue({ fee }: { fee: number | null | undefined }) {
-  const { t } = useI18n();
-  if (fee === null || fee === undefined) return <>{t.cart.deliveryTbc}</>;
-  if (fee === 0) return <>{t.cart.deliveryFree}</>;
-  return <>{formatPrice(fee, t.common.currency)}</>;
-}
-

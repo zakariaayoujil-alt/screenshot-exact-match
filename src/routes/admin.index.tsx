@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
 
-type CountTable = "orders" | "membership_applications" | "submissions" | "publications" | "events" | "products";
+type CountTable = "membership_applications" | "submissions" | "publications" | "events";
 
 async function countWhere(table: CountTable, column: string, value: string | boolean): Promise<number> {
   const { count, error } = await supabase.from(table).select("id", { count: "exact", head: true }).eq(column, value);
@@ -15,7 +15,7 @@ async function countWhere(table: CountTable, column: string, value: string | boo
   return count ?? 0;
 }
 
-type TileTo = "/admin/orders" | "/admin/applications" | "/admin/submissions" | "/admin/publications" | "/admin/events" | "/admin/products";
+type TileTo = "/admin/applications" | "/admin/submissions" | "/admin/publications" | "/admin/events";
 
 function Tile({ to, label, queryKey, load }: { to: TileTo; label: string; queryKey: string; load: () => Promise<number> }) {
   const { data, isPending, isError } = useQuery({ queryKey: ["admin", "count", queryKey], queryFn: load });
@@ -33,16 +33,14 @@ function Overview() {
     <>
       <AdminHeader title="Overview" description="What is waiting for you right now." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {can("orders") && <Tile to="/admin/orders" label="Orders to confirm" queryKey="orders-pending" load={() => countWhere("orders", "status", "pending")} />}
         {can("applications") && (
           <Tile to="/admin/applications" label="Membership applications to review" queryKey="applications-pending" load={() => countWhere("membership_applications", "status", "pending")} />
         )}
         {can("submissions") && <Tile to="/admin/submissions" label="Submissions to review" queryKey="submissions-pending" load={() => countWhere("submissions", "status", "pending")} />}
         {can("publications") && <Tile to="/admin/publications" label="Publication drafts" queryKey="publications-draft" load={() => countWhere("publications", "status", "draft")} />}
         {can("events") && <Tile to="/admin/events" label="Upcoming events" queryKey="events-upcoming" load={() => countWhere("events", "status", "upcoming")} />}
-        {can("products") && <Tile to="/admin/products" label="Products on sale" queryKey="products-published" load={() => countWhere("products", "is_published", true)} />}
       </div>
-      {can("system") && !can("orders") && !can("publications") && (
+      {can("system") && !can("publications") && (
         <p className="mt-8 text-sm text-muted-foreground">
           Your role covers the technical side only. Open <Link to="/admin/system" className="text-gold underline underline-offset-4">System</Link> for the site's health figures.
         </p>

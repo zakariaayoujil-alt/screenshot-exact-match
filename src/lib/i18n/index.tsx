@@ -54,10 +54,6 @@ export function fill(template: string, values: Record<string, string | number>):
   return template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
 }
 
-export function formatPrice(amount: number, currency: string): string {
-  return `${amount} ${currency}`;
-}
-
 /**
  * Event times are stored as the time on the clock at the venue and shown exactly as entered,
  * so every visitor sees the same hour whatever their own time zone.

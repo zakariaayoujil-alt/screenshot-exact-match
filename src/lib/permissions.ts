@@ -2,19 +2,19 @@ import type { Database } from "@/integrations/supabase/types";
 
 export type AppRole = Database["public"]["Enums"]["app_role"];
 
-export const ALL_ROLES: readonly AppRole[] = [
+/** Roles that can be given to a person. The former store role is retired and no longer offered. */
+export type ActiveRole = Exclude<AppRole, "store_manager">;
+
+export const ALL_ROLES: readonly ActiveRole[] = [
   "super_admin",
   "theatre_manager",
   "music_manager",
-  "store_manager",
   "media_editor",
   "application_manager",
   "technical_maintainer",
 ];
 
 export type AdminArea =
-  | "products"
-  | "orders"
   | "publications"
   | "events"
   | "applications"
@@ -28,8 +28,6 @@ export type AdminArea =
  * every read and write; this table only decides what the dashboard offers.
  */
 export const AREA_ROLES: Record<AdminArea, readonly AppRole[]> = {
-  products: ["super_admin", "store_manager"],
-  orders: ["super_admin", "store_manager"],
   publications: ["super_admin", "media_editor", "theatre_manager", "music_manager"],
   events: ["super_admin", "theatre_manager", "music_manager"],
   applications: ["super_admin", "application_manager"],
@@ -79,9 +77,6 @@ export type PublicationCategory = (typeof PUBLICATION_CATEGORIES)[number];
 export const EVENT_DOMAINS = ["general", "theatre", "music"] as const;
 export type EventDomain = (typeof EVENT_DOMAINS)[number];
 
-export const PRODUCT_CATEGORIES = ["hoodies", "tshirts", "caps", "accessories"] as const;
-export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
-
 export const SUBMISSION_CATEGORIES = [
   "poetry",
   "photography",
@@ -105,9 +100,6 @@ export const ARTISTIC_DOMAINS = [
   "other",
 ] as const;
 export type ArtisticDomain = (typeof ARTISTIC_DOMAINS)[number];
-
-export const ORDER_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"] as const;
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const EVENT_STATUSES = ["draft", "upcoming", "past", "cancelled"] as const;
 export type EventStatus = (typeof EVENT_STATUSES)[number];

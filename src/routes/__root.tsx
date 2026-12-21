@@ -16,7 +16,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
-import { CartProvider } from "@/lib/cart";
 import { I18nProvider } from "@/lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -93,14 +92,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Teatro Del Alma is a creative family and an independent artistic brand: theatre, music, fashion, culture and community.",
+          "Teatro Del Alma is an international artistic community: theatre, music, publications, events and creative collaboration.",
       },
       { property: "og:site_name", content: "Teatro Del Alma" },
       { property: "og:title", content: "Teatro Del Alma | One Soul. Many Expressions." },
       {
         property: "og:description",
         content:
-          "A creative family and an independent artistic brand: theatre, music, fashion, culture and community.",
+          "An international artistic community: theatre, music, publications, events and creative collaboration.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -145,7 +144,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <AuthProvider>
-          <CartProvider>
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
@@ -163,7 +161,6 @@ function RootComponent() {
               {!isDashboard && <SiteFooter />}
             </div>
             <Toaster position="top-center" />
-          </CartProvider>
         </AuthProvider>
       </I18nProvider>
     </QueryClientProvider>

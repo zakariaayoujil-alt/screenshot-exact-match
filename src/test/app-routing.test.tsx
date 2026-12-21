@@ -14,4 +14,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("has no shop, cart, checkout or order page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    for (const path of ["/shop", "/cart", "/checkout", "/order-confirmed", "/admin/products", "/admin/orders"]) {
+      const last = router.matchRoutes(path).at(-1);
+      expect(["/shop/", "/cart", "/checkout", "/order-confirmed", "/admin/products", "/admin/orders"]).not.toContain(last?.routeId);
+    }
+  });
 });

@@ -28,8 +28,9 @@ export function SiteFooter() {
           <nav aria-label={t.footer.explore}>
             <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1">
               <li><Link to="/discover" className={linkClass}>{t.nav.discover}</Link></li>
-              <li><Link to="/theatre" className={linkClass}>{t.nav.teatro}</Link></li>
-              <li><Link to="/shop" className={linkClass}>{t.nav.shop}</Link></li>
+              <li><Link to="/theatre" className={linkClass}>{t.nav.theatre}</Link></li>
+              <li><Link to="/music" className={linkClass}>{t.nav.music}</Link></li>
+              <li><Link to="/events" className={linkClass}>{t.nav.events}</Link></li>
               <li><Link to="/community" className={linkClass}>{t.nav.community}</Link></li>
               <li><Link to="/about" className={linkClass}>{t.nav.about}</Link></li>
             </ul>

@@ -2,10 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { ArrowLink, Container, ProductCard, PublicationCard, SectionHeading } from "@/components/site/parts";
+import { ArrowRight } from "lucide-react";
+
+import { ArrowLink, Container, PublicationCard } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { media } from "@/lib/assets";
-import { featuredProducts, productsQuery, publicationsQuery } from "@/lib/data";
+import { publicationsQuery } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
 
@@ -13,13 +15,12 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   loader: ({ context }) =>
     Promise.all([
-      context.queryClient.ensureQueryData(productsQuery),
       context.queryClient.ensureQueryData(publicationsQuery),
     ]),
   head: () => ({
     meta: seo(
       "Teatro Del Alma",
-      "One Soul. Many Expressions. A creative family and an independent artistic brand: theatre, music, fashion and culture.",
+      "One Soul. Many Expressions. An international artistic community: theatre, music, publications, events and creative collaboration.",
     ),
   }),
   component: Home,
@@ -29,9 +30,12 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t } = useI18n();
-  const { data: products } = useSuspenseQuery(productsQuery);
   const { data: publications } = useSuspenseQuery(publicationsQuery);
-  const featured = featuredProducts(products);
+  const stages = [
+    { to: "/theatre", eyebrow: t.theatre.eyebrow, title: t.theatre.title, lead: t.theatre.lead },
+    { to: "/music", eyebrow: t.music.eyebrow, title: t.music.title, lead: t.music.lead },
+    { to: "/events", eyebrow: t.events.eyebrow, title: t.events.title, lead: t.events.intro },
+  ] as const;
   const stories = publications.slice(0, 3);
 
   return (
@@ -63,28 +67,33 @@ function Home() {
           </p>
           <div className="rise-in mt-10 [animation-delay:360ms]">
             <Button asChild size="lg">
-              <a href="#collection">{t.home.explore}</a>
+              <a href="#explore">{t.home.explore}</a>
             </Button>
           </div>
         </Container>
       </section>
 
-      {featured.length > 0 && (
-        <section id="collection" className="scroll-mt-20 py-20 lg:py-24">
-          <Container>
-            <SectionHeading eyebrow={t.shop.eyebrow} title={t.home.collectionTitle}>
-              <Link to="/shop" className="text-foreground transition-colors hover:text-gold">
-                <ArrowLink>{t.home.collectionCta}</ArrowLink>
-              </Link>
-            </SectionHeading>
-            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
-              {featured.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+      {/* The three stages of the club, in words only */}
+      <section id="explore" className="scroll-mt-20 py-20 lg:py-24">
+        <Container>
+          <ul className="grid gap-px border border-border bg-border md:grid-cols-3">
+            {stages.map((s, i) => (
+              <li key={s.to} className="bg-background">
+                <Link to={s.to} className="group flex h-full flex-col p-8 transition-colors hover:bg-card lg:p-10">
+                  <span className="eyebrow flex items-center gap-3 text-gold">
+                    {String(i + 1).padStart(2, "0")}
+                    <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
+                    {s.eyebrow}
+                  </span>
+                  <h2 className="mt-6 text-3xl leading-tight uppercase transition-colors group-hover:text-gold lg:text-4xl">{s.title}</h2>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{s.lead}</p>
+                  <ArrowRight aria-hidden="true" className="mt-8 size-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-gold" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {stories.length > 0 && (
         <section className="border-t border-border bg-card py-20 lg:py-24">

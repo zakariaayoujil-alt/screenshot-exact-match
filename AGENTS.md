@@ -32,7 +32,8 @@ use the editor.
 ## Project rules
 
 - **Access control lives in the database.** Every table has row-level security keyed on `public.user_roles`; `src/lib/permissions.ts` mirrors it only to decide what the dashboard shows. Why: hiding a button is not protection.
-- **Public writes go through narrow doors.** Orders are created only by the `place_order` database function, which takes prices and stock from the catalogue; visitor forms use insert-only policies. Why: the browser is never trusted with prices or status.
+- **Public writes go through narrow doors.** Visitor forms (membership, submissions, event registration) use insert-only policies and visitors never set a status. Why: the browser is never trusted with status or approval.
+- **No commerce code.** No product, price, cart, order or payment routes, code or roles; the old `products`, `orders` and `order_items` tables are retired and closed to every app role, and the `store_manager` enum value is blocked by a check on `user_roles`. Why: the owner made the site a non-commercial artistic community.
 - **Staff uploads go to the private `media` bucket and are served by `/api/public/media/$`**, which only returns picture and video types. Visitor files go to the private `submissions` bucket. Why: public buckets are blocked in this workspace and visitor files must stay private until approved.
 - **All visitor-facing text comes from `src/lib/i18n/{en,fr}.ts`**; database content has optional `*_fr` columns read with `pick()`. Why: a new language is one dictionary file. The staff dashboard is English only.
 - **Server-loaded query data is passed to the browser through the router's `dehydrate`/`hydrate` in `src/router.tsx`.** Why: `@tanstack/react-router-ssr-query` needs a newer router than the template pins.

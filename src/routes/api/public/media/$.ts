@@ -7,7 +7,7 @@ const SERVED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/av
 const SAFE_PATH = /^[a-z]+\/[A-Za-z0-9._-]{1,200}$/;
 
 /**
- * Serves the pictures and videos the staff upload for products, publications and events.
+ * Serves the pictures and videos the staff upload for publications and events.
  * Everything in the "media" library is meant to be shown on the public site; visitor
  * submissions live in a separate private library that this route cannot reach.
  */

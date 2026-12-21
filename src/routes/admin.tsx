@@ -11,8 +11,6 @@ export const Route = createFileRoute("/admin")({
 });
 
 const AREAS = [
-  { area: "orders", to: "/admin/orders", label: "Orders" },
-  { area: "products", to: "/admin/products", label: "Products" },
   { area: "publications", to: "/admin/publications", label: "Publications" },
   { area: "events", to: "/admin/events", label: "Events" },
   { area: "applications", to: "/admin/applications", label: "Applications" },
@@ -26,7 +24,6 @@ const ROLE_LABELS: Record<string, string> = {
   super_admin: "President",
   theatre_manager: "Theatre manager",
   music_manager: "Music manager",
-  store_manager: "Store manager",
   media_editor: "Media editor",
   application_manager: "Application manager",
   technical_maintainer: "Technical maintainer",

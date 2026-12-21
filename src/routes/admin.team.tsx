@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { ALL_ROLES, type AppRole } from "@/lib/permissions";
+import { ALL_ROLES, type ActiveRole, type AppRole } from "@/lib/permissions";
 
 export const Route = createFileRoute("/admin/team")({
   component: () => (
@@ -19,14 +19,13 @@ export const Route = createFileRoute("/admin/team")({
   ),
 });
 
-const ROLE_INFO: Record<AppRole, { label: string; body: string }> = {
+const ROLE_INFO: Record<ActiveRole, { label: string; body: string }> = {
   super_admin: { label: "President", body: "Everything, including roles and settings." },
   theatre_manager: { label: "Theatre manager", body: "Theatre publications and events." },
   music_manager: { label: "Music manager", body: "Music publications and events." },
-  store_manager: { label: "Store manager", body: "Products, stock and orders." },
   media_editor: { label: "Media editor", body: "All publications and community submissions." },
   application_manager: { label: "Application manager", body: "Membership applications." },
-  technical_maintainer: { label: "Technical maintainer", body: "System health figures only. No content, orders or personal data." },
+  technical_maintainer: { label: "Technical maintainer", body: "System health figures only. No content or personal data." },
 };
 
 function Team() {

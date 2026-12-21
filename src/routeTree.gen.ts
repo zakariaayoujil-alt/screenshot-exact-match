@@ -13,20 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as MusicRouteImport } from './routes/music'
-import { Route as OrderConfirmedRouteImport } from './routes/order-confirmed'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as TheatreRouteImport } from './routes/theatre'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminEventsRouteImport } from './routes/admin.events'
-import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminPublicationsRouteImport } from './routes/admin.publications'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminSubmissionsRouteImport } from './routes/admin.submissions'
@@ -36,8 +31,6 @@ import { Route as DiscoverIndexRouteImport } from './routes/discover.index'
 import { Route as DiscoverSlugRouteImport } from './routes/discover.$slug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
-import { Route as ShopIndexRouteImport } from './routes/shop.index'
-import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -60,16 +53,6 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
@@ -83,11 +66,6 @@ const JoinRoute = JoinRouteImport.update({
 const MusicRoute = MusicRouteImport.update({
   id: '/music',
   path: '/music',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderConfirmedRoute = OrderConfirmedRouteImport.update({
-  id: '/order-confirmed',
-  path: '/order-confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -118,16 +96,6 @@ const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
 const AdminEventsRoute = AdminEventsRouteImport.update({
   id: '/events',
   path: '/events',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProductsRoute = AdminProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPublicationsRoute = AdminPublicationsRouteImport.update({
@@ -175,16 +143,6 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopIndexRoute = ShopIndexRouteImport.update({
-  id: '/shop/',
-  path: '/shop/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopSlugRoute = ShopSlugRouteImport.update({
-  id: '/shop/$slug',
-  path: '/shop/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -196,19 +154,14 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
-  '/cart': typeof CartRoute
-  '/checkout': typeof CheckoutRoute
   '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
-  '/order-confirmed': typeof OrderConfirmedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit': typeof SubmitRoute
   '/theatre': typeof TheatreRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/products': typeof AdminProductsRoute
   '/admin/publications': typeof AdminPublicationsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
@@ -216,30 +169,23 @@ export interface FileRoutesByFullPath {
   '/admin/team': typeof AdminTeamRoute
   '/discover/$slug': typeof DiscoverSlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/discover/': typeof DiscoverIndexRoute
   '/events/': typeof EventsIndexRoute
-  '/shop/': typeof ShopIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
-  '/cart': typeof CartRoute
-  '/checkout': typeof CheckoutRoute
   '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
-  '/order-confirmed': typeof OrderConfirmedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit': typeof SubmitRoute
   '/theatre': typeof TheatreRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/products': typeof AdminProductsRoute
   '/admin/publications': typeof AdminPublicationsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
@@ -247,11 +193,9 @@ export interface FileRoutesByTo {
   '/admin/team': typeof AdminTeamRoute
   '/discover/$slug': typeof DiscoverSlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/admin': typeof AdminIndexRoute
   '/discover': typeof DiscoverIndexRoute
   '/events': typeof EventsIndexRoute
-  '/shop': typeof ShopIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
@@ -260,19 +204,14 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
-  '/cart': typeof CartRoute
-  '/checkout': typeof CheckoutRoute
   '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
-  '/order-confirmed': typeof OrderConfirmedRoute
   '/reset-password': typeof ResetPasswordRoute
   '/submit': typeof SubmitRoute
   '/theatre': typeof TheatreRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/events': typeof AdminEventsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/products': typeof AdminProductsRoute
   '/admin/publications': typeof AdminPublicationsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/submissions': typeof AdminSubmissionsRoute
@@ -280,11 +219,9 @@ export interface FileRoutesById {
   '/admin/team': typeof AdminTeamRoute
   '/discover/$slug': typeof DiscoverSlugRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/discover/': typeof DiscoverIndexRoute
   '/events/': typeof EventsIndexRoute
-  '/shop/': typeof ShopIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -294,19 +231,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
-    | '/cart'
-    | '/checkout'
     | '/community'
     | '/join'
     | '/music'
-    | '/order-confirmed'
     | '/reset-password'
     | '/submit'
     | '/theatre'
     | '/admin/applications'
     | '/admin/events'
-    | '/admin/orders'
-    | '/admin/products'
     | '/admin/publications'
     | '/admin/settings'
     | '/admin/submissions'
@@ -314,30 +246,23 @@ export interface FileRouteTypes {
     | '/admin/team'
     | '/discover/$slug'
     | '/events/$slug'
-    | '/shop/$slug'
     | '/admin/'
     | '/discover/'
     | '/events/'
-    | '/shop/'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/auth'
-    | '/cart'
-    | '/checkout'
     | '/community'
     | '/join'
     | '/music'
-    | '/order-confirmed'
     | '/reset-password'
     | '/submit'
     | '/theatre'
     | '/admin/applications'
     | '/admin/events'
-    | '/admin/orders'
-    | '/admin/products'
     | '/admin/publications'
     | '/admin/settings'
     | '/admin/submissions'
@@ -345,11 +270,9 @@ export interface FileRouteTypes {
     | '/admin/team'
     | '/discover/$slug'
     | '/events/$slug'
-    | '/shop/$slug'
     | '/admin'
     | '/discover'
     | '/events'
-    | '/shop'
     | '/api/public/media/$'
   id:
     | '__root__'
@@ -357,19 +280,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
-    | '/cart'
-    | '/checkout'
     | '/community'
     | '/join'
     | '/music'
-    | '/order-confirmed'
     | '/reset-password'
     | '/submit'
     | '/theatre'
     | '/admin/applications'
     | '/admin/events'
-    | '/admin/orders'
-    | '/admin/products'
     | '/admin/publications'
     | '/admin/settings'
     | '/admin/submissions'
@@ -377,11 +295,9 @@ export interface FileRouteTypes {
     | '/admin/team'
     | '/discover/$slug'
     | '/events/$slug'
-    | '/shop/$slug'
     | '/admin/'
     | '/discover/'
     | '/events/'
-    | '/shop/'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
@@ -390,21 +306,16 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
-  CartRoute: typeof CartRoute
-  CheckoutRoute: typeof CheckoutRoute
   CommunityRoute: typeof CommunityRoute
   JoinRoute: typeof JoinRoute
   MusicRoute: typeof MusicRoute
-  OrderConfirmedRoute: typeof OrderConfirmedRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SubmitRoute: typeof SubmitRoute
   TheatreRoute: typeof TheatreRoute
   DiscoverSlugRoute: typeof DiscoverSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
-  ShopSlugRoute: typeof ShopSlugRoute
   DiscoverIndexRoute: typeof DiscoverIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
-  ShopIndexRoute: typeof ShopIndexRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
@@ -438,20 +349,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -471,13 +368,6 @@ declare module '@tanstack/react-router' {
       path: '/music'
       fullPath: '/music'
       preLoaderRoute: typeof MusicRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-confirmed': {
-      id: '/order-confirmed'
-      path: '/order-confirmed'
-      fullPath: '/order-confirmed'
-      preLoaderRoute: typeof OrderConfirmedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -520,20 +410,6 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/admin/events'
       preLoaderRoute: typeof AdminEventsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/products': {
-      id: '/admin/products'
-      path: '/products'
-      fullPath: '/admin/products'
-      preLoaderRoute: typeof AdminProductsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/publications': {
@@ -599,20 +475,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop/': {
-      id: '/shop/'
-      path: '/shop'
-      fullPath: '/shop/'
-      preLoaderRoute: typeof ShopIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop/$slug': {
-      id: '/shop/$slug'
-      path: '/shop/$slug'
-      fullPath: '/shop/$slug'
-      preLoaderRoute: typeof ShopSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -626,8 +488,6 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminApplicationsRoute: typeof AdminApplicationsRoute
   AdminEventsRoute: typeof AdminEventsRoute
-  AdminOrdersRoute: typeof AdminOrdersRoute
-  AdminProductsRoute: typeof AdminProductsRoute
   AdminPublicationsRoute: typeof AdminPublicationsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminSubmissionsRoute: typeof AdminSubmissionsRoute
@@ -639,8 +499,6 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminApplicationsRoute: AdminApplicationsRoute,
   AdminEventsRoute: AdminEventsRoute,
-  AdminOrdersRoute: AdminOrdersRoute,
-  AdminProductsRoute: AdminProductsRoute,
   AdminPublicationsRoute: AdminPublicationsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminSubmissionsRoute: AdminSubmissionsRoute,
@@ -656,21 +514,16 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
-  CartRoute: CartRoute,
-  CheckoutRoute: CheckoutRoute,
   CommunityRoute: CommunityRoute,
   JoinRoute: JoinRoute,
   MusicRoute: MusicRoute,
-  OrderConfirmedRoute: OrderConfirmedRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SubmitRoute: SubmitRoute,
   TheatreRoute: TheatreRoute,
   DiscoverSlugRoute: DiscoverSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
-  ShopSlugRoute: ShopSlugRoute,
   DiscoverIndexRoute: DiscoverIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
-  ShopIndexRoute: ShopIndexRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport

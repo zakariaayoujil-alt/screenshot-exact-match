@@ -9,7 +9,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: seo("About", "The story, philosophy and vision of Teatro Del Alma, a creative family and independent artistic brand."),
+    meta: seo("About", "The story, philosophy and vision of Teatro Del Alma, a creative family and international artistic community."),
   }),
   component: About,
 });

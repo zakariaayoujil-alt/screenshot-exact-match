@@ -15,8 +15,6 @@ export const Route = createFileRoute("/admin/system")({
 });
 
 const LABELS: Record<string, string> = {
-  products: "Products",
-  orders: "Orders",
   publications: "Publications",
   events: "Events",
   event_registrations: "Event registrations",
@@ -41,7 +39,7 @@ function System() {
 
   return (
     <>
-      <AdminHeader title="System" description="How much the site holds, as numbers only. This page never shows content, orders or personal details.">
+      <AdminHeader title="System" description="How much the site holds, as numbers only. This page never shows content or personal details.">
         <Button variant="outline" onClick={() => void stats.refetch()} disabled={stats.isFetching}>
           {stats.isFetching ? "Checking…" : "Check again"}
         </Button>

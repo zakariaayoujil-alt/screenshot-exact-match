@@ -15,6 +15,13 @@
       "when": 1797820621534,
       "tag": "0001_close_direct_submission_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797892347350,
+      "tag": "0002_retire_commerce",
+      "breakpoints": true
     }
   ]
 }

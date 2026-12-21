@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
 import { Link, linkOptions, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, LayoutDashboard, LogOut, Menu, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 
 import { AmbienceToggle } from "@/components/site/AmbienceToggle";
 import { media } from "@/lib/assets";
 import { useAuth } from "@/lib/auth";
-import { useCart } from "@/lib/cart";
 import { settingsQuery } from "@/lib/data";
 import { LOCALES, useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-type GroupKey = "discover" | "teatro" | "shop" | "community" | "about";
+type GroupKey = "discover" | "theatre" | "music" | "events" | "community" | "about";
 
 /** Which top-level entry a page belongs to, so the visitor always sees where they are. */
 const SECTION_PATHS: Record<GroupKey, readonly string[]> = {
   discover: ["/discover"],
-  teatro: ["/theatre", "/music", "/events"],
-  shop: ["/shop", "/cart", "/checkout", "/order-confirmed"],
+  theatre: ["/theatre"],
+  music: ["/music"],
+  events: ["/events"],
   community: ["/community", "/join", "/submit"],
   about: ["/about"],
 };
@@ -37,23 +37,27 @@ function useGroups(hasContact: boolean) {
       ]),
     },
     {
-      key: "teatro" as const,
-      label: t.nav.teatro,
+      key: "theatre" as const,
+      label: t.nav.theatre,
       items: linkOptions([
-        { to: "/theatre", label: t.nav.theatre },
-        { to: "/music", label: t.nav.music },
-        { to: "/events", label: t.nav.events },
+        { to: "/theatre", label: t.theatre.eyebrow },
+        { to: "/discover", search: { category: "theatre" }, label: t.theatre.publications },
       ]),
     },
     {
-      key: "shop" as const,
-      label: t.nav.shop,
+      key: "music" as const,
+      label: t.nav.music,
       items: linkOptions([
-        { to: "/shop", label: t.nav.allProducts },
-        { to: "/shop", search: { category: "hoodies" }, label: t.shop.categories.hoodies },
-        { to: "/shop", search: { category: "tshirts" }, label: t.shop.categories.tshirts },
-        { to: "/shop", search: { category: "caps" }, label: t.shop.categories.caps },
-        { to: "/shop", search: { category: "accessories" }, label: t.shop.categories.accessories },
+        { to: "/music", label: t.music.eyebrow },
+        { to: "/discover", search: { category: "music" }, label: t.music.publications },
+      ]),
+    },
+    {
+      key: "events" as const,
+      label: t.nav.events,
+      items: linkOptions([
+        { to: "/events", hash: "upcoming", label: t.events.upcoming },
+        { to: "/events", hash: "past", label: t.events.past },
       ]),
     },
     {
@@ -104,11 +108,10 @@ function LanguageSwitch({ className }: { className?: string }) {
 }
 
 const topItem =
-  "relative inline-flex h-11 items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] transition-colors hover:text-foreground after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-300";
+  "relative inline-flex h-11 items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.18em] whitespace-nowrap transition-colors hover:text-foreground after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-300";
 
 export function SiteHeader() {
   const { t } = useI18n();
-  const { count } = useCart();
   const { user, isStaff, signOut } = useAuth();
   const { data: settings } = useQuery(settingsQuery);
   const groups = useGroups(Boolean(settings?.contact_email || settings?.instagram_url));
@@ -171,8 +174,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label={t.nav.main} className="hidden flex-1 justify-center lg:flex">
-          <ul className="flex items-center gap-8 xl:gap-11">
+        <nav aria-label={t.nav.main} className="hidden flex-1 justify-center xl:flex">
+          <ul className="flex items-center gap-4 2xl:gap-8">
             <li>
               <Link
                 to="/"
@@ -233,7 +236,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-3">
+        <div className="ml-auto flex items-center gap-1 xl:ml-0 xl:gap-3">
           <AmbienceToggle />
           <LanguageSwitch className="hidden sm:flex" />
           {user && isStaff && (
@@ -241,7 +244,7 @@ export function SiteHeader() {
               to="/admin"
               aria-label={t.nav.dashboard}
               title={t.nav.dashboard}
-              className="hidden size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground lg:inline-flex"
+              className="hidden size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground xl:inline-flex"
             >
               <LayoutDashboard className="size-5" />
             </Link>
@@ -252,26 +255,14 @@ export function SiteHeader() {
               onClick={() => void signOut()}
               aria-label={t.nav.signOut}
               title={t.nav.signOut}
-              className="hidden size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground lg:inline-flex"
+              className="hidden size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground xl:inline-flex"
             >
               <LogOut className="size-5" />
             </button>
           )}
-          <Link
-            to="/cart"
-            aria-label={count > 0 ? `${t.nav.cart} (${count})` : t.nav.cart}
-            className="relative inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-gold"
-          >
-            <ShoppingBag className="size-5" />
-            {count > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] font-semibold text-primary-foreground">
-                {count}
-              </span>
-            )}
-          </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center lg:hidden"
+            className="inline-flex size-11 items-center justify-center xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -283,7 +274,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="menu-in absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-6 pb-16 pt-4 lg:hidden">
+        <div id="mobile-nav" className="menu-in absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-6 pb-16 pt-4 lg:h-[calc(100dvh-5rem)] xl:hidden">
           <nav aria-label={t.nav.main}>
             <ul>
               <li className="border-b border-border">
