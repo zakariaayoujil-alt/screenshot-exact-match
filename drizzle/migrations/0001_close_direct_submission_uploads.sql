@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Submission files: anyone can send" ON storage.objects;

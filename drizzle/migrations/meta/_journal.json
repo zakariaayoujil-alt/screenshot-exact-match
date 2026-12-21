@@ -8,6 +8,13 @@
       "when": 1797818616636,
       "tag": "0000_init_theatro",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797820621534,
+      "tag": "0001_close_direct_submission_uploads",
+      "breakpoints": true
     }
   ]
 }

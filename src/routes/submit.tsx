@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Paperclip, X } from "lucide-react";
 
 import { check, compact, Field, FormError, type ErrorCode, type FieldErrors } from "@/components/site/form";
@@ -13,7 +14,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { SUBMISSION_CATEGORIES, type SubmissionCategory } from "@/lib/permissions";
 import { seo } from "@/lib/seo";
-import { storagePath, submissionFileProblem } from "@/lib/uploads";
+import { createSubmissionUpload } from "@/lib/submissions.functions";
+import { submissionFileProblem } from "@/lib/uploads";
 
 export const Route = createFileRoute("/submit")({
   head: () => ({
@@ -34,14 +36,17 @@ function Submit() {
   const fileInput = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof EMPTY) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
+  const requestUpload = useServerFn(createSubmissionUpload);
   const send = useMutation({
     mutationFn: async () => {
       let filePath: string | null = null;
       if (file) {
         setStage("uploading");
-        filePath = storagePath("incoming", file.name, crypto.randomUUID());
-        const up = await supabase.storage.from("submissions").upload(filePath, file, { contentType: file.type, upsert: false });
+        const slot = await requestUpload({ data: { fileName: file.name.slice(0, 255), fileType: file.type, fileSize: file.size } });
+        if ("error" in slot) throw new Error(slot.error);
+        const up = await supabase.storage.from("submissions").uploadToSignedUrl(slot.path, slot.token, file, { contentType: file.type });
         if (up.error) throw up.error;
+        filePath = slot.path;
       }
       setStage("saving");
       const { error } = await supabase.from("submissions").insert({
