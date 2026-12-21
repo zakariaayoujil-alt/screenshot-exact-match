@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { addLine, orderTotal, removeLine, setQuantity, subtotal, lineKey, type CartLine } from "@/lib/cart-math";
-import { splitEvents, type EventRow } from "@/lib/data";
+import { featuredProducts, splitEvents, type EventRow } from "@/lib/data";
 import { allowedAreas, canAccess, eventDomainsFor, publicationCategoriesFor } from "@/lib/permissions";
 import { submissionFileProblem } from "@/lib/uploads";
 
@@ -90,5 +90,18 @@ describe("submission files", () => {
     expect(submissionFileProblem({ size: 26 * 1024 * 1024, type: "image/jpeg" })).toBe("fileTooLarge");
     expect(submissionFileProblem({ size: 1000, type: "application/x-msdownload" })).toBe("fileType");
     expect(submissionFileProblem({ size: 1000, type: "audio/mpeg" })).toBeNull();
+  });
+});
+
+describe("home page selection", () => {
+  it("shows at most four products and covers every category before repeating one", () => {
+    const shop = [
+      { id: "hoodie-ivory", category: "hoodies" },
+      { id: "hoodie-black", category: "hoodies" },
+      { id: "tee-black", category: "tshirts" },
+      { id: "tee-ivory", category: "tshirts" },
+      { id: "cap", category: "caps" },
+    ];
+    expect(featuredProducts(shop).map((p) => p.id)).toEqual(["hoodie-ivory", "hoodie-black", "tee-black", "cap"]);
   });
 });

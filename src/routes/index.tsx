@@ -1,19 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowDown } from "lucide-react";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import {
-  ArrowLink,
-  Container,
-  EmptyState,
-  EventRowLink,
-  ProductCard,
-  PublicationCard,
-  SectionHeading,
-} from "@/components/site/parts";
+import { ArrowLink, Container, ProductCard, PublicationCard } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { media } from "@/lib/assets";
-import { eventsQuery, productsQuery, publicationsQuery, splitEvents } from "@/lib/data";
+import { featuredProducts, productsQuery, publicationsQuery } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
 
@@ -23,7 +16,6 @@ export const Route = createFileRoute("/")({
     Promise.all([
       context.queryClient.ensureQueryData(productsQuery),
       context.queryClient.ensureQueryData(publicationsQuery),
-      context.queryClient.ensureQueryData(eventsQuery),
     ]),
   head: () => ({
     meta: seo(
@@ -40,15 +32,13 @@ function Home() {
   const { t } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
   const { data: publications } = useSuspenseQuery(publicationsQuery);
-  const { data: events } = useSuspenseQuery(eventsQuery);
-  const { upcoming, past } = splitEvents(events);
-  const lead = publications[0];
-  const rest = publications.slice(1, 4);
+  const featured = featuredProducts(products);
+  const [first, second, third] = publications;
 
   return (
     <>
-      {/* Hero: the empty stage under a single spotlight */}
-      <section className="relative isolate -mt-16 flex min-h-svh items-center overflow-hidden lg:-mt-20">
+      {/* The empty stage: name, slogan, one way in */}
+      <section className="relative isolate -mt-16 flex min-h-svh flex-col justify-end overflow-hidden lg:-mt-20">
         <img
           src={media.stageSpotlight}
           alt=""
@@ -58,165 +48,80 @@ function Home() {
           className="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-scrim-hero" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-scrim-bottom" />
-        <Container className="pb-24 pt-36">
-          <p className="eyebrow rise-in flex items-center gap-3 text-gold">
-            <span aria-hidden="true" className="h-px w-10 bg-gold/70" />
-            {t.home.eyebrow}
-          </p>
-          <h1 className="rise-in mt-7 text-[clamp(2.6rem,9vw,7.5rem)] leading-[0.98] uppercase [animation-delay:120ms]">
-            Teatro
-            <br />
+        <Container className="pb-10 lg:pb-14">
+          <h1 className="rise-in text-[clamp(3.4rem,8.6vw,8.5rem)] leading-[0.95] uppercase sm:whitespace-nowrap">
+            Teatro <br className="sm:hidden" />
             Del Alma
           </h1>
-          <p className="rise-in mt-7 font-display text-xl tracking-[0.06em] [animation-delay:240ms] sm:text-2xl lg:text-3xl">
-            One Soul. <span className="text-ember">Many Expressions.</span>
-          </p>
-          <p className="rise-in mt-5 max-w-md text-base leading-relaxed text-foreground/80 [animation-delay:320ms]">{t.home.lead}</p>
-          <div className="rise-in mt-10 flex flex-wrap gap-4 [animation-delay:420ms]">
-            <Button asChild size="lg">
-              <a href="#collection">{t.home.cta}</a>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/shop">{t.home.shopCta}</Link>
-            </Button>
+          <div className="rise-in mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-foreground/25 pt-6 [animation-delay:200ms]">
+            <p className="font-display text-lg tracking-[0.08em] sm:text-2xl">
+              One Soul. <span className="text-ember">Many Expressions.</span>
+            </p>
+            <a href="#collection" className="group inline-flex min-h-11 items-center gap-4 text-xs font-medium uppercase tracking-[0.32em] transition-colors hover:text-gold">
+              {t.home.explore}
+              <span className="flex size-11 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-gold">
+                <ArrowDown aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </span>
+            </a>
           </div>
         </Container>
       </section>
 
-      {/* Fashion comes straight after the hero */}
-      <section id="collection" className="scroll-mt-20 py-20 lg:py-28">
-        <Container>
-          <SectionHeading eyebrow={t.home.collectionEyebrow} title={t.home.collectionTitle}>
-            <Link to="/shop" className="text-foreground hover:text-gold">
-              <ArrowLink>{t.home.collectionAll}</ArrowLink>
-            </Link>
-          </SectionHeading>
-          {products.length === 0 ? (
-            <div className="mt-12">
-              <EmptyState title={t.shop.empty} hint={t.shop.emptyHint} />
+      {featured.length > 0 && (
+        <section id="collection" className="scroll-mt-20 py-24 lg:py-32">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 className="text-4xl leading-none uppercase sm:text-5xl lg:text-6xl">{t.home.collectionTitle}</h2>
+              <Link to="/shop" className="text-foreground transition-colors hover:text-gold">
+                <ArrowLink>{t.home.collectionCta}</ArrowLink>
+              </Link>
             </div>
-          ) : (
-            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:gap-x-6 xl:grid-cols-5">
-              {products.slice(0, 5).map((p) => (
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
+              {featured.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
-          )}
-          <div className="mt-16 grid overflow-hidden bg-card md:grid-cols-[5fr_7fr]">
-            <img
-              src={media.flatlay}
-              alt={t.shop.collectionCaption}
-              loading="lazy"
-              width={864}
-              height={1152}
-              className="aspect-[4/3] size-full object-cover md:aspect-auto md:max-h-[30rem]"
-            />
-            <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-20">
-              <p className="eyebrow text-gold">{t.shop.collectionCaption}</p>
-              <p className="mt-5 text-xl font-light leading-relaxed sm:text-2xl">{t.home.collectionBody}</p>
-              <p className="mt-5 text-sm text-muted-foreground">{t.shop.codBody}</p>
-              <div className="mt-8">
-                <Button asChild variant="ivory">
-                  <Link to="/shop">{t.home.shopCta}</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
-      {/* Discover preview: one lead story, three beside it */}
-      <section className="border-t border-border py-20 lg:py-28">
-        <Container>
-          <SectionHeading eyebrow={t.home.discoverEyebrow} title={t.home.discoverTitle}>
-            <Link to="/discover" className="text-foreground hover:text-gold">
-              <ArrowLink>{t.home.discoverAll}</ArrowLink>
-            </Link>
-          </SectionHeading>
-          {lead ? (
-            <div className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[6fr_5fr]">
-              <PublicationCard publication={lead} size="lg" />
-              <div className="divide-y divide-border border-y border-border lg:self-start">
-                {rest.map((p) => (
-                  <PublicationCard key={p.id} publication={p} size="row" />
-                ))}
-              </div>
+      {first && (
+        <section className="border-t border-border py-24 lg:py-32">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 className="text-4xl leading-none uppercase sm:text-5xl lg:text-6xl">{t.home.worldTitle}</h2>
+              <Link to="/discover" className="text-foreground transition-colors hover:text-gold">
+                <ArrowLink>{t.home.worldCta}</ArrowLink>
+              </Link>
             </div>
-          ) : (
-            <div className="mt-12">
-              <EmptyState title={t.discover.empty} />
+            <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
+              <PublicationCard publication={first} className="sm:col-span-2 lg:col-span-5" />
+              {second && <PublicationCard publication={second} className="lg:col-span-4 lg:mt-28" />}
+              {third && <PublicationCard publication={third} className="lg:col-span-3 lg:mt-12" />}
             </div>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
-      {/* Community */}
-      <section
-        className="relative bg-cover bg-center"
-        style={{ backgroundImage: `url(${media.darkTexture})` }}
-      >
-        <Container className="grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-24 lg:py-32">
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <img
-              src={media.candleGroup}
-              alt=""
-              loading="lazy"
-              width={1200}
-              height={1600}
-              className="aspect-[4/5] w-4/5 object-cover shadow-stage"
-            />
-            <img
-              src={media.candleFloor}
-              alt=""
-              loading="lazy"
-              width={1086}
-              height={1448}
-              className="absolute -bottom-8 right-0 aspect-[3/4] w-2/5 border-4 border-background object-cover shadow-stage"
-            />
-          </div>
-          <div>
-            <p className="eyebrow flex items-center gap-3 text-gold">
-              <span aria-hidden="true" className="h-px w-8 bg-gold/70" />
-              {t.home.communityEyebrow}
-            </p>
-            <h2 className="mt-5 text-3xl leading-tight uppercase sm:text-4xl lg:text-5xl">{t.home.communityTitle}</h2>
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-foreground/80">{t.home.communityBody}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button asChild>
-                <Link to="/join">{t.home.communityJoin}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/submit">{t.home.communitySubmit}</Link>
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Events: only what has really been announced */}
-      <section className="py-20 lg:py-28">
-        <Container>
-          <SectionHeading eyebrow={t.home.eventsEyebrow} title={t.home.eventsTitle}>
-            <Link to="/events" className="text-foreground hover:text-gold">
-              <ArrowLink>{t.home.eventsAll}</ArrowLink>
-            </Link>
-          </SectionHeading>
+      {/* One image, one line, one door */}
+      <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden">
+        <img
+          src={media.candleHall}
+          alt=""
+          loading="lazy"
+          width={1200}
+          height={1600}
+          className="absolute inset-0 -z-20 size-full object-cover object-[center_62%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/55" />
+        <Container className="py-24 text-center">
+          <h2 className="text-5xl leading-none uppercase sm:text-7xl lg:text-8xl">{t.home.communityTitle}</h2>
+          <p className="mt-7 font-display text-base tracking-[0.14em] text-gold sm:text-lg">{t.home.communityLine}</p>
           <div className="mt-12">
-            {upcoming.length > 0 ? (
-              upcoming.slice(0, 3).map((e) => <EventRowLink key={e.id} event={e} />)
-            ) : (
-              <EmptyState title={t.home.eventsNone} hint={t.home.eventsNoneHint} />
-            )}
+            <Button asChild size="lg" variant="outline">
+              <Link to="/community">{t.home.communityCta}</Link>
+            </Button>
           </div>
-          {past.length > 0 && (
-            <div className="mt-16">
-              <p className="eyebrow mb-2 text-muted-foreground">{t.home.eventsPast}</p>
-              {past.slice(0, 3).map((e) => (
-                <EventRowLink key={e.id} event={e} />
-              ))}
-            </div>
-          )}
         </Container>
       </section>
     </>

@@ -125,7 +125,7 @@
   --sidebar-border: oklch(1 0 0 / 11%);
   --sidebar-ring: var(--gold);
 
-  --scrim-hero: linear-gradient(90deg, oklch(0.1 0 0 / 88%) 0%, oklch(0.1 0 0 / 55%) 45%, oklch(0.1 0 0 / 15%) 100%);
+  --scrim-hero: linear-gradient(180deg, oklch(0.1 0 0 / 70%) 0%, oklch(0.1 0 0 / 10%) 28%, oklch(0.1 0 0 / 20%) 55%, oklch(0.172 0 0 / 96%) 100%);
   --scrim-bottom: linear-gradient(180deg, oklch(0.172 0 0 / 0%) 40%, oklch(0.172 0 0 / 100%) 100%);
   --scrim-card: linear-gradient(180deg, oklch(0.1 0 0 / 0%) 35%, oklch(0.1 0 0 / 92%) 100%);
   --shadow-stage: 0 30px 60px -30px oklch(0 0 0 / 80%);
@@ -219,4 +219,92 @@
   --google-surface: #131314;
   --google-border: #8e918f;
   --google-text: #e3e3e3;
+}
+
+/* Dropdown panels and page changes fade in quietly */
+@utility menu-in {
+  animation: menu-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility page-in {
+  animation: page-in 0.6s ease-out both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A hairline that draws itself under a link on hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* The music indicator in the top bar: four thin bars that move while the oud plays */
+.eq-bar {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background-color: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(0.3);
+  transition: transform 0.5s ease;
+}
+
+.eq-on > .eq-bar {
+  animation: eq 1.2s ease-in-out infinite alternate;
+}
+
+.eq-on > .eq-bar:nth-child(2) {
+  animation-delay: -0.5s;
+  animation-duration: 0.9s;
+}
+
+.eq-on > .eq-bar:nth-child(3) {
+  animation-delay: -0.9s;
+  animation-duration: 1.4s;
+}
+
+.eq-on > .eq-bar:nth-child(4) {
+  animation-delay: -0.3s;
+  animation-duration: 1s;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-on > .eq-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
 }

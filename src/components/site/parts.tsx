@@ -39,6 +39,33 @@ export function SectionHeading({
   );
 }
 
+/** Typographic page opening, for pages that need no photograph. */
+export function PageTitle({
+  title,
+  lead,
+  align = "left",
+  children,
+}: {
+  title: string;
+  lead?: string;
+  align?: "left" | "center";
+  children?: ReactNode;
+}) {
+  return (
+    <header className={cn("pb-10 pt-14 lg:pb-14 lg:pt-24", align === "center" && "text-center")}>
+      <div className={cn("gap-x-16 gap-y-6", align === "left" && "flex flex-wrap items-end justify-between")}>
+        <h1 className="rise-in text-5xl leading-none uppercase sm:text-7xl lg:text-[7.5rem]">{title}</h1>
+        {lead && (
+          <p className={cn("rise-in max-w-xs text-sm leading-relaxed text-muted-foreground [animation-delay:120ms]", align === "center" ? "mx-auto mt-6 max-w-md" : "lg:pb-3")}>
+            {lead}
+          </p>
+        )}
+      </div>
+      {children}
+    </header>
+  );
+}
+
 export function ArrowLink({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span className={cn("group/arrow inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em]", className)}>
@@ -65,7 +92,7 @@ export function PageHero({
   align?: "left" | "center";
 }) {
   return (
-    <section className="relative isolate flex min-h-[58svh] items-end overflow-hidden lg:min-h-[68svh]">
+    <section className="relative isolate flex min-h-[52svh] items-end overflow-hidden lg:min-h-[60svh]">
       <img
         src={image}
         alt=""
@@ -112,20 +139,14 @@ export function ProductCard({ product, priority = false, className }: { product:
         {soldOut && (
           <span className="eyebrow absolute left-3 top-3 bg-background/90 px-3 py-1.5 text-foreground">{t.shop.outOfStock}</span>
         )}
-        <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center bg-foreground py-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-background transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 max-lg:hidden">
-          {t.shop.viewProduct}
-        </span>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-sans text-sm font-medium tracking-normal text-foreground">{pick(locale, product.name, product.name_fr)}</h3>
+          <h3 className="font-sans text-sm font-medium tracking-normal text-foreground transition-colors group-hover:text-gold">{pick(locale, product.name, product.name_fr)}</h3>
           {product.color && <p className="mt-1 text-xs text-muted-foreground">{pick(locale, product.color, product.color_fr)}</p>}
         </div>
         <p className="shrink-0 text-sm font-medium text-gold">{formatPrice(product.price_mad, t.common.currency)}</p>
       </div>
-      <p className="mt-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted-foreground underline decoration-border underline-offset-4 lg:hidden">
-        {t.shop.viewProduct}
-      </p>
     </Link>
   );
 }
@@ -147,10 +168,6 @@ export function PublicationCard({
     <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-gold">
       {t.discover.categories[publication.category as keyof typeof t.discover.categories] ?? publication.category}
       {date && <span className="text-muted-foreground">{date}</span>}
-      {publication.gallery.length > 0 && (
-        <span className="text-muted-foreground">{t.discover.photos.replace("{n}", String(publication.gallery.length))}</span>
-      )}
-      {publication.video_url && <span className="text-muted-foreground">{t.discover.video}</span>}
     </p>
   );
 
@@ -180,7 +197,7 @@ export function PublicationCard({
       <div className="mt-5">
         {meta}
         <h3 className={cn("mt-3 leading-snug transition-colors group-hover:text-gold", size === "lg" ? "text-3xl lg:text-4xl" : "text-xl")}>{title}</h3>
-        {excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{excerpt}</p>}
+        {size === "lg" && excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{excerpt}</p>}
       </div>
     </Link>
   );

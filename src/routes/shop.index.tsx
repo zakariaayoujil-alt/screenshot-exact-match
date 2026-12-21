@@ -2,8 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { Container, EmptyState, ProductCard } from "@/components/site/parts";
-import { media } from "@/lib/assets";
+import { Container, EmptyState, PageTitle, ProductCard } from "@/components/site/parts";
 import { productsQuery } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/permissions";
@@ -38,28 +37,10 @@ function Shop() {
   const shown = category ? products.filter((p) => p.category === category) : products;
 
   return (
-    <>
-      <section className="border-b border-border">
-        <Container className="grid items-stretch gap-0 md:grid-cols-2">
-          <div className="flex flex-col justify-center py-16 md:py-24 md:pr-12">
-            <p className="eyebrow text-gold">{t.shop.eyebrow}</p>
-            <h1 className="mt-5 text-4xl leading-[1.05] uppercase sm:text-5xl lg:text-7xl">{t.shop.title}</h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">{t.shop.intro}</p>
-          </div>
-          <img
-            src={media.flatlay}
-            alt={t.shop.collectionCaption}
-            fetchPriority="high"
-            width={864}
-            height={1152}
-            className="aspect-[4/3] size-full object-cover md:aspect-auto md:max-h-[34rem]"
-          />
-        </Container>
-      </section>
-
-      <Container className="py-14 lg:py-20">
+    <Container className="pb-20 lg:pb-28">
+      <PageTitle title={t.nav.shop} lead={t.shop.intro} />
         <nav aria-label={t.nav.shop} className="-mx-5 overflow-x-auto px-5">
-          <ul className="flex min-w-max gap-2 border-b border-border">
+          <ul className="flex min-w-max gap-2 border-b border-foreground/30">
             {([undefined, ...PRODUCT_CATEGORIES] as const).map((c) => {
               const active = c === category;
               return (
@@ -86,13 +67,12 @@ function Shop() {
             <EmptyState title={t.shop.empty} hint={t.shop.emptyHint} />
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:gap-x-6 xl:grid-cols-5">
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {shown.map((p, i) => (
               <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}
           </div>
         )}
-      </Container>
-    </>
+    </Container>
   );
 }

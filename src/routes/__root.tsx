@@ -12,7 +12,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { AmbiencePlayer } from "@/components/site/AmbiencePlayer";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
@@ -139,7 +138,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isDashboard = useRouterState({ select: (st) => st.location.pathname.startsWith("/admin") });
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const isDashboard = pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -156,11 +156,12 @@ function RootComponent() {
               <SiteHeader />
               <main id="main" className="flex-1">
                 {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-                <Outlet />
+                <div key={isDashboard ? "admin" : pathname} className="page-in">
+                  <Outlet />
+                </div>
               </main>
               {!isDashboard && <SiteFooter />}
             </div>
-            {!isDashboard && <AmbiencePlayer />}
             <Toaster position="top-center" />
           </CartProvider>
         </AuthProvider>

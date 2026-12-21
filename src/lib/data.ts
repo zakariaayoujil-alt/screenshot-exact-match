@@ -159,3 +159,16 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+/** Home page selection: one piece from each category first, then the rest, kept in shop order. */
+export function featuredProducts<T extends { category: string }>(products: readonly T[], count = 4): T[] {
+  const seen = new Set<string>();
+  const firsts = products.filter((p) => {
+    if (seen.has(p.category)) return false;
+    seen.add(p.category);
+    return true;
+  });
+  const rest = products.filter((p) => !firsts.includes(p));
+  const chosen = [...firsts, ...rest].slice(0, count);
+  return products.filter((p) => chosen.includes(p));
+}

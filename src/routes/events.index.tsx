@@ -2,8 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
-import { ArrowLink, Container, EmptyState, PageHero } from "@/components/site/parts";
-import { media } from "@/lib/assets";
+import { ArrowLink, Container, PageTitle } from "@/components/site/parts";
 import { eventsQuery, splitEvents, type EventRow } from "@/lib/data";
 import { formatDate, pick, useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
@@ -20,7 +19,7 @@ function EventCard({ event }: { event: EventRow }) {
   const { t, locale } = useI18n();
   const date = formatDate(locale, event.starts_at, true);
   return (
-    <Link to="/events/$slug" params={{ slug: event.slug }} className="group grid gap-6 border-t border-border py-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-10">
+    <Link to="/events/$slug" params={{ slug: event.slug }} className="group grid gap-6 border-t border-border py-8 first:border-t-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10">
       <div className="aspect-[4/5] w-40 overflow-hidden bg-card sm:w-auto">
         {event.poster_url && <img src={event.poster_url} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />}
       </div>
@@ -50,27 +49,24 @@ function Events() {
   const { upcoming, past } = splitEvents(events);
 
   return (
-    <>
-      <PageHero image={media.candleHall} position="center 70%" align="center" eyebrow={t.events.eyebrow} title={t.events.title} lead={t.events.intro} />
-      <Container className="py-16 lg:py-24">
-        <h2 className="text-3xl uppercase lg:text-4xl">{t.events.upcoming}</h2>
-        <div className="mt-8">
-          {upcoming.length === 0 ? (
-            <EmptyState title={t.events.none} hint={t.events.noneHint} />
-          ) : (
-            <div className="border-b border-border">{upcoming.map((e) => <EventCard key={e.id} event={e} />)}</div>
-          )}
-        </div>
+    <Container className="pb-20 lg:pb-28">
+      <PageTitle title={t.events.title} lead={t.events.intro} />
 
-        <h2 className="mt-20 text-3xl uppercase lg:text-4xl">{t.events.past}</h2>
-        <div className="mt-8">
-          {past.length === 0 ? (
-            <EmptyState title={t.events.nonePast} />
-          ) : (
-            <div className="border-b border-border">{past.map((e) => <EventCard key={e.id} event={e} />)}</div>
-          )}
-        </div>
-      </Container>
-    </>
+      <section className="border-t border-foreground/30 pt-8">
+        <h2 className="eyebrow text-gold">{t.events.upcoming}</h2>
+        {upcoming.length === 0 ? (
+          <p className="py-10 font-display text-xl text-muted-foreground lg:text-2xl">{t.events.none}</p>
+        ) : (
+          <div className="mt-6 border-b border-border">{upcoming.map((e) => <EventCard key={e.id} event={e} />)}</div>
+        )}
+      </section>
+
+      {past.length > 0 && (
+        <section className="mt-12 border-t border-foreground/30 pt-8">
+          <h2 className="eyebrow text-muted-foreground">{t.events.past}</h2>
+          <div className="mt-6 border-b border-border">{past.map((e) => <EventCard key={e.id} event={e} />)}</div>
+        </section>
+      )}
+    </Container>
   );
 }

@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as OrderConfirmedRouteImport } from './routes/order-confirmed'
@@ -67,6 +68,11 @@ const CartRoute = CartRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoinRoute = JoinRouteImport.update({
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
   '/order-confirmed': typeof OrderConfirmedRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
   '/order-confirmed': typeof OrderConfirmedRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
   '/join': typeof JoinRoute
   '/music': typeof MusicRoute
   '/order-confirmed': typeof OrderConfirmedRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/community'
     | '/join'
     | '/music'
     | '/order-confirmed'
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/community'
     | '/join'
     | '/music'
     | '/order-confirmed'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/community'
     | '/join'
     | '/music'
     | '/order-confirmed'
@@ -380,6 +392,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  CommunityRoute: typeof CommunityRoute
   JoinRoute: typeof JoinRoute
   MusicRoute: typeof MusicRoute
   OrderConfirmedRoute: typeof OrderConfirmedRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/join': {
@@ -638,6 +658,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  CommunityRoute: CommunityRoute,
   JoinRoute: JoinRoute,
   MusicRoute: MusicRoute,
   OrderConfirmedRoute: OrderConfirmedRoute,
