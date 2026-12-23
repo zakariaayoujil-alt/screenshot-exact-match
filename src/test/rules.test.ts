@@ -61,3 +61,11 @@ describe("submission files", () => {
     expect(submissionFileProblem({ size: 1000, type: "audio/mpeg" })).toBeNull();
   });
 });
+
+describe("events manager", () => {
+  it("manages every event and nothing else", () => {
+    expect(allowedAreas(["events_manager"])).toEqual(["events"]);
+    expect(eventDomainsFor(["events_manager"])).toEqual(["general", "theatre", "music"]);
+    expect(publicationCategoriesFor(["events_manager"])).toEqual([]);
+  });
+});

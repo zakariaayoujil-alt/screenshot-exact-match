@@ -23,6 +23,7 @@ const ROLE_INFO: Record<ActiveRole, { label: string; body: string }> = {
   super_admin: { label: "President", body: "Everything, including roles and settings." },
   theatre_manager: { label: "Theatre manager", body: "Theatre publications and events." },
   music_manager: { label: "Music manager", body: "Music publications and events." },
+  events_manager: { label: "Events manager", body: "All events and announcements." },
   media_editor: { label: "Media editor", body: "All publications and community submissions." },
   application_manager: { label: "Application manager", body: "Membership applications." },
   technical_maintainer: { label: "Technical maintainer", body: "System health figures only. No content or personal data." },
@@ -67,8 +68,8 @@ function Team() {
   return (
     <>
       <AdminHeader
-        title="Team & roles"
-        description="To add a manager: ask them to create an account on the staff sign-in page, then find them here and tick their role. People without a role cannot open the dashboard."
+        title="Access Management"
+        description="To add a manager: find their account here and tick what they may manage. People without a role cannot open the dashboard."
       />
       <div className="mt-6 max-w-sm">
         <label htmlFor="team-search" className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em]">Find by email</label>

@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { Container, EventRowLink, PageHero, PublicationCard, publicationGrid, sectionTitle } from "@/components/site/parts";
-import { media } from "@/lib/assets";
+import { media, theatreGallery } from "@/lib/assets";
 import { eventsQuery, publicationsQuery } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
@@ -21,26 +21,36 @@ function Theatre() {
   const { t } = useI18n();
   const { data: publications } = useSuspenseQuery(publicationsQuery);
   const { data: events } = useSuspenseQuery(eventsQuery);
-  // The sketch already plays on this page, so its own publication is not listed under it again.
-  const pubs = publications.filter((p) => p.category === "theatre" && p.cover_url !== media.reelPoster).slice(0, 3);
+  const pubs = publications.filter((p) => p.category === "theatre").slice(0, 3);
   const evts = events.filter((e) => e.domain === "theatre").slice(0, 3);
 
   return (
     <>
       <PageHero image={media.stageFront} eyebrow={t.theatre.eyebrow} title={t.theatre.title} lead={t.theatre.lead} />
 
-      <Container className="grid items-center gap-12 py-16 md:grid-cols-[3fr_2fr] lg:gap-24 lg:py-24">
-        <p className="text-xl font-light leading-relaxed text-foreground/90 lg:text-2xl lg:leading-[1.55]">{t.theatre.body}</p>
-        <figure className="mx-auto w-full max-w-[15rem] md:mr-0">
-          <video controls playsInline preload="none" poster={media.reelPoster} aria-label={t.theatre.playVideo} className="aspect-[9/16] w-full bg-card object-cover shadow-stage">
-            <source src={media.reel} type="video/mp4" />
-          </video>
-          <figcaption className="mt-4">
-            <p className="eyebrow text-gold">{t.theatre.onCamera}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{t.theatre.onCameraBody}</p>
-          </figcaption>
-        </figure>
+      <Container className="py-16 lg:py-24">
+        <p className="max-w-3xl text-xl font-light leading-relaxed text-foreground/90 lg:text-2xl lg:leading-[1.55]">{t.theatre.body}</p>
       </Container>
+
+      <section className="border-t border-border py-16 lg:py-20">
+        <Container>
+          <h2 className={sectionTitle}>{t.theatre.gallery}</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-5">
+            {theatreGallery.map((src, i) => (
+              <li key={src} className="border border-border bg-card p-1.5 transition-colors hover:border-gold/60">
+                <img
+                  src={src}
+                  alt={`${t.theatre.galleryPhoto} ${i + 1}`}
+                  loading="lazy"
+                  width={576}
+                  height={1024}
+                  className="aspect-[9/16] w-full object-cover brightness-90 saturate-[0.85] transition duration-500 hover:brightness-100 hover:saturate-100"
+                />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {evts.length > 0 && (
         <section className="border-t border-border py-16 lg:py-20">

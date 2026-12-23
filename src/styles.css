@@ -214,13 +214,6 @@
   }
 }
 
-/* Google's sign-in button colours (dark theme), fixed by Google's branding rules. */
-:root {
-  --google-surface: #131314;
-  --google-border: #8e918f;
-  --google-text: #e3e3e3;
-}
-
 /* Dropdown panels and page changes fade in quietly */
 @utility menu-in {
   animation: menu-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
