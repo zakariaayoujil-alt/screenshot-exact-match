@@ -592,6 +592,7 @@ export type Database = {
         | "media_editor"
         | "application_manager"
         | "technical_maintainer"
+        | "events_manager"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -727,6 +728,7 @@ export const Constants = {
         "media_editor",
         "application_manager",
         "technical_maintainer",
+        "events_manager",
       ],
     },
   },

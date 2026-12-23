@@ -9,6 +9,7 @@ export const ALL_ROLES: readonly ActiveRole[] = [
   "super_admin",
   "theatre_manager",
   "music_manager",
+  "events_manager",
   "media_editor",
   "application_manager",
   "technical_maintainer",
@@ -29,7 +30,7 @@ export type AdminArea =
  */
 export const AREA_ROLES: Record<AdminArea, readonly AppRole[]> = {
   publications: ["super_admin", "media_editor", "theatre_manager", "music_manager"],
-  events: ["super_admin", "theatre_manager", "music_manager"],
+  events: ["super_admin", "events_manager", "theatre_manager", "music_manager"],
   applications: ["super_admin", "application_manager"],
   submissions: ["super_admin", "media_editor"],
   team: ["super_admin"],
@@ -56,7 +57,7 @@ export function publicationCategoriesFor(roles: readonly AppRole[]): readonly Pu
 
 /** Event domains a person may manage. */
 export function eventDomainsFor(roles: readonly AppRole[]): readonly EventDomain[] {
-  if (roles.includes("super_admin")) return EVENT_DOMAINS;
+  if (roles.includes("super_admin") || roles.includes("events_manager")) return EVENT_DOMAINS;
   const out: EventDomain[] = [];
   if (roles.includes("theatre_manager")) out.push("theatre");
   if (roles.includes("music_manager")) out.push("music");

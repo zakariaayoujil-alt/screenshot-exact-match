@@ -22,6 +22,20 @@
       "when": 1797892347350,
       "tag": "0002_retire_commerce",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797984066622,
+      "tag": "0003_add_events_manager_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797984079143,
+      "tag": "0004_events_manager_permissions",
+      "breakpoints": true
     }
   ]
 }

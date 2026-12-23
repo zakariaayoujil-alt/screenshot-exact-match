@@ -8,6 +8,8 @@ const VOLUME = 0.35;
 const FADE_IN_MS = 2400;
 const FADE_OUT_MS = 700;
 const STORAGE_KEY = "tda-ambience";
+/** Sent by a film on the page when it starts (detail true) and stops (detail false). */
+export const FILM_EVENT = "tda:film";
 
 /**
  * The oud ambience. It sits in the header, which never unmounts, so the track keeps playing
@@ -20,6 +22,8 @@ export function AmbienceToggle({ className }: { className?: string }) {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const fadeRef = useRef<number | null>(null);
   const autoRef = useRef(true);
+  /** True while the homepage film plays: the ambience stays silent under it. */
+  const heldRef = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   const stopFade = useCallback(() => {
@@ -53,10 +57,11 @@ export function AmbienceToggle({ className }: { className?: string }) {
 
   const start = useCallback(async (): Promise<boolean> => {
     const audio = audioRef.current;
-    if (!audio) return false;
+    if (!audio || heldRef.current) return false;
     try {
       if (audio.paused) audio.volume = 0;
       await audio.play();
+      if (heldRef.current) return false;
       setPlaying(true);
       fadeTo(VOLUME, FADE_IN_MS);
       return true;
@@ -95,6 +100,28 @@ export function AmbienceToggle({ className }: { className?: string }) {
       stopFade();
     };
   }, [start, stopFade]);
+
+  useEffect(() => {
+    let resume = false;
+    const onFilm = (e: Event) => {
+      const audio = audioRef.current;
+      if (!audio || !(e instanceof CustomEvent)) return;
+      const on = e.detail === true;
+      heldRef.current = on;
+      if (on) {
+        if (!audio.paused) {
+          resume = true;
+          setPlaying(false);
+          fadeTo(0, FADE_OUT_MS, () => audio.pause());
+        }
+      } else if (resume) {
+        resume = false;
+        void start();
+      }
+    };
+    window.addEventListener(FILM_EVENT, onFilm);
+    return () => window.removeEventListener(FILM_EVENT, onFilm);
+  }, [fadeTo, start]);
 
   const toggle = () => {
     const audio = audioRef.current;

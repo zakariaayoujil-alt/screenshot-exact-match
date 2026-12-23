@@ -15,7 +15,7 @@ const AREAS = [
   { area: "events", to: "/admin/events", label: "Events" },
   { area: "applications", to: "/admin/applications", label: "Applications" },
   { area: "submissions", to: "/admin/submissions", label: "Submissions" },
-  { area: "team", to: "/admin/team", label: "Team & roles" },
+  { area: "team", to: "/admin/team", label: "Access Management" },
   { area: "settings", to: "/admin/settings", label: "Settings" },
   { area: "system", to: "/admin/system", label: "System" },
 ] as const satisfies readonly { area: AdminArea; to: string; label: string }[];
@@ -24,6 +24,7 @@ const ROLE_LABELS: Record<string, string> = {
   super_admin: "President",
   theatre_manager: "Theatre manager",
   music_manager: "Music manager",
+  events_manager: "Events manager",
   media_editor: "Media editor",
   application_manager: "Application manager",
   technical_maintainer: "Technical maintainer",
@@ -67,7 +68,7 @@ function AdminLayout() {
     return (
       <Gate
         title="No role yet"
-        body={`You are signed in as ${user.email ?? "this account"}, but no role has been given to it. Ask the president to add your role under Team & roles.`}
+        body={`You are signed in as ${user.email ?? "this account"}, but no role has been given to it. Ask the president to give it access under Access Management.`}
       >
         <Button variant="outline" onClick={() => void signOut()}>
           Sign out

@@ -4,8 +4,16 @@ import riadCourtyard from "@/assets/backgrounds/riad_courtyard.jpg.asset.json";
 import darkTexture from "@/assets/backgrounds/dark_texture.jpg.asset.json";
 import masksLogo from "@/assets/brand/theatro_masks_logo.png.asset.json";
 import ambience from "@/assets/audio/theatro_ambience.mp3.asset.json";
-import reel from "@/assets/moments/integration_reel.mp4.asset.json";
-import reelPoster from "@/assets/moments/integration_reel_poster.jpg.asset.json";
+import insideVideo from "@/assets/moments/inside_teatro.mp4.asset.json";
+import insidePoster from "@/assets/moments/inside_teatro_poster.jpg.asset.json";
+import stageSolo from "@/assets/theatre/stage_solo.jpg.asset.json";
+import stageDuo from "@/assets/theatre/stage_duo.jpg.asset.json";
+import stageSketch from "@/assets/theatre/stage_sketch.jpg.asset.json";
+import stageRehearsal from "@/assets/theatre/stage_rehearsal.jpg.asset.json";
+import audienceAddress from "@/assets/theatre/audience_address.jpg.asset.json";
+import audienceGesture from "@/assets/theatre/audience_gesture.jpg.asset.json";
+import audienceRows from "@/assets/theatre/audience_rows.jpg.asset.json";
+import audienceClose from "@/assets/theatre/audience_close.jpg.asset.json";
 import m05 from "@/assets/moments/moment_05.jpg.asset.json";
 import m06 from "@/assets/moments/moment_06.jpg.asset.json";
 import m13 from "@/assets/moments/moment_13.jpg.asset.json";
@@ -38,8 +46,8 @@ export const media = {
   darkTexture: darkTexture.url,
   masksLogo: masksLogo.url,
   ambience: ambience.url,
-  reel: reel.url,
-  reelPoster: reelPoster.url,
+  insideVideo: insideVideo.url,
+  insidePoster: insidePoster.url,
   guitarSinger: m05.url,
   keyboard: m06.url,
   candleGroup: m13.url,
@@ -54,6 +62,21 @@ export const media = {
   teamPoster: m61.url,
   guitarViolin: m66.url,
 } as const;
+
+/** Length of the homepage film, shown on its preview. */
+export const INSIDE_VIDEO_LENGTH = "1:01";
+
+/** Theatre photographs supplied by the club, in display order: on stage first, then with the audience. */
+export const theatreGallery = [
+  stageSolo.url,
+  stageDuo.url,
+  audienceAddress.url,
+  stageSketch.url,
+  audienceRows.url,
+  stageRehearsal.url,
+  audienceGesture.url,
+  audienceClose.url,
+] as const;
 
 /** The bureau, exactly as announced on the club's "Meet our team" posters. */
 export const bureau = [
