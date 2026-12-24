@@ -39,3 +39,4 @@ use the editor.
 - **Server-loaded query data is passed to the browser through the router's `dehydrate`/`hydrate` in `src/router.tsx`.** Why: `@tanstack/react-router-ssr-query` needs a newer router than the template pins.
 - **Event times are stored and shown as venue clock time (UTC components, no zone conversion).** Why: server and browser time-zone data disagree and caused hydration mismatches.
 - **Supplied media live as CDN pointers under `src/assets/`** and are imported through `src/lib/assets.ts`.
+- **Staff accounts are created, edited and deleted only by the server functions in `src/lib/accounts.functions.ts`**, which confirm the caller is a president with the caller's own session before touching the admin client; sign-in is email and password only, with no public sign-up. Why: the owner wants a simple internal access list and no outside sign-in providers.

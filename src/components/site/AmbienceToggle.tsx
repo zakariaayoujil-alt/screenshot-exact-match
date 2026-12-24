@@ -61,7 +61,10 @@ export function AmbienceToggle({ className }: { className?: string }) {
     try {
       if (audio.paused) audio.volume = 0;
       await audio.play();
-      if (heldRef.current) return false;
+      if (heldRef.current) {
+        audio.pause();
+        return false;
+      }
       setPlaying(true);
       fadeTo(VOLUME, FADE_IN_MS);
       return true;

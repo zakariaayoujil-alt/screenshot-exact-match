@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { ArrowRight } from "lucide-react";
 
+import { InsideFilm } from "@/components/site/InsideFilm";
 import { ArrowLink, Container, PublicationCard } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { media } from "@/lib/assets";
@@ -72,6 +73,8 @@ function Home() {
           </div>
         </Container>
       </section>
+
+      <InsideFilm />
 
       {/* The three stages of the club, in words only */}
       <section id="explore" className="scroll-mt-20 py-20 lg:py-24">

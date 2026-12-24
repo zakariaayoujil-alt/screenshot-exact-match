@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { splitEvents, type EventRow } from "@/lib/data";
+import { canDeleteAccount, MIN_PASSWORD, newAccountInput } from "@/lib/accounts";
 import { ALL_ROLES, AREA_ROLES, allowedAreas, canAccess, eventDomainsFor, publicationCategoriesFor } from "@/lib/permissions";
 import { submissionFileProblem } from "@/lib/uploads";
 
@@ -67,5 +68,19 @@ describe("events manager", () => {
     expect(allowedAreas(["events_manager"])).toEqual(["events"]);
     expect(eventDomainsFor(["events_manager"])).toEqual(["general", "theatre", "music"]);
     expect(publicationCategoriesFor(["events_manager"])).toEqual([]);
+  });
+});
+
+describe("staff accounts", () => {
+  it("never lets a president delete the account they are signed in with", () => {
+    expect(canDeleteAccount("a", "a")).toBe(false);
+    expect(canDeleteAccount("a", "b")).toBe(true);
+  });
+
+  it("refuses a short password and the retired store role on a new account", () => {
+    const base = { email: "bureau@example.com", fullName: "", roles: ["theatre_manager"] };
+    expect(newAccountInput.safeParse({ ...base, password: "x".repeat(MIN_PASSWORD) }).success).toBe(true);
+    expect(newAccountInput.safeParse({ ...base, password: "x".repeat(MIN_PASSWORD - 1) }).success).toBe(false);
+    expect(newAccountInput.safeParse({ ...base, password: "x".repeat(MIN_PASSWORD), roles: ["store_manager"] }).success).toBe(false);
   });
 });

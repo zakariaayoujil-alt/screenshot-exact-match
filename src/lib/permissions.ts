@@ -5,7 +5,7 @@ export type AppRole = Database["public"]["Enums"]["app_role"];
 /** Roles that can be given to a person. The former store role is retired and no longer offered. */
 export type ActiveRole = Exclude<AppRole, "store_manager">;
 
-export const ALL_ROLES: readonly ActiveRole[] = [
+export const ALL_ROLES = [
   "super_admin",
   "theatre_manager",
   "music_manager",
@@ -13,7 +13,7 @@ export const ALL_ROLES: readonly ActiveRole[] = [
   "media_editor",
   "application_manager",
   "technical_maintainer",
-];
+] as const satisfies readonly ActiveRole[];
 
 export type AdminArea =
   | "publications"
