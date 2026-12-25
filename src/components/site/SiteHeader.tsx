@@ -31,8 +31,6 @@ function useGroups(hasContact: boolean) {
       items: linkOptions([
         { to: "/discover", label: t.nav.publications },
         { to: "/discover", search: { category: "photography" }, label: t.discover.categories.photography },
-        { to: "/discover", search: { category: "poetry" }, label: t.discover.categories.poetry },
-        { to: "/discover", search: { category: "interviews" }, label: t.discover.categories.interviews },
         { to: "/discover", search: { category: "stories" }, label: t.discover.categories.stories },
       ]),
     },
@@ -274,44 +272,52 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="menu-in absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-6 pb-16 pt-4 lg:h-[calc(100dvh-5rem)] xl:hidden">
+        <div
+          id="mobile-nav"
+          className="menu-in absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-t border-gold/30 bg-background bg-cover bg-center px-6 pb-8 pt-4 lg:h-[calc(100dvh-5rem)] xl:hidden"
+          style={{
+            backgroundImage: `radial-gradient(120% 60% at 0% 0%, color-mix(in oklab, var(--primary) 42%, transparent), transparent 70%), linear-gradient(color-mix(in oklab, var(--background) 78%, transparent), color-mix(in oklab, var(--background) 92%, transparent)), url(${media.darkTexture})`,
+          }}
+        >
           <nav aria-label={t.nav.main}>
             <ul>
-              <li className="border-b border-border">
+              <li className="rise-in border-b border-gold/20">
                 <Link
                   to="/"
                   activeOptions={{ exact: true }}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-14 items-center font-display text-2xl tracking-[0.08em] data-[status=active]:text-gold"
+                  className="flex min-h-14 items-center gap-4 font-display text-2xl tracking-[0.08em] data-[status=active]:text-gold"
                 >
+                  <span aria-hidden="true" className="eyebrow w-6 text-gold/80">01</span>
                   {t.nav.home}
                 </Link>
               </li>
-              {groups.map((g) => {
+              {groups.map((g, i) => {
                 const isOpen = section === g.key;
                 return (
-                  <li key={g.key} className="border-b border-border">
+                  <li key={g.key} className="rise-in border-b border-gold/20" style={{ animationDelay: `${(i + 1) * 45}ms` }}>
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`mobile-${g.key}`}
                       onClick={() => setSection(isOpen ? null : g.key)}
                       className={cn(
-                        "flex min-h-14 w-full items-center justify-between font-display text-2xl tracking-[0.08em]",
-                        current === g.key && "text-gold",
+                        "flex min-h-14 w-full items-center gap-4 text-left font-display text-2xl tracking-[0.08em] transition-colors",
+                        (current === g.key || isOpen) && "text-gold",
                       )}
                     >
-                      {g.label}
-                      <ChevronDown aria-hidden="true" className={cn("size-4 text-muted-foreground transition-transform duration-300", isOpen && "rotate-180")} />
+                      <span aria-hidden="true" className="eyebrow w-6 text-gold/80">{String(i + 2).padStart(2, "0")}</span>
+                      <span className="flex-1">{g.label}</span>
+                      <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-300", isOpen ? "rotate-180 text-gold" : "text-muted-foreground")} />
                     </button>
                     {isOpen && (
-                      <ul id={`mobile-${g.key}`} className="menu-in pb-4">
+                      <ul id={`mobile-${g.key}`} className="menu-in mb-5 ml-2.5 border-l border-gold/50 pl-7">
                         {g.items.map(({ label, ...link }) => (
                           <li key={label}>
                             <Link
                               {...link}
                               onClick={() => setOpen(false)}
-                              className="flex min-h-11 items-center pl-4 text-sm uppercase tracking-[0.18em] text-muted-foreground"
+                              className="flex min-h-11 items-center text-sm uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
                             >
                               {label}
                             </Link>
@@ -324,7 +330,17 @@ export function SiteHeader() {
               })}
             </ul>
           </nav>
-          <div className="mt-8 flex items-center justify-between">
+          <div className="mt-auto flex flex-col items-center gap-4 pt-12 text-center">
+            <span aria-hidden="true" className="flex w-full items-center gap-4">
+              <span className="h-px flex-1 bg-linear-to-r from-transparent to-gold/60" />
+              <img src={media.masksLogo} alt="" width={44} height={44} className="size-11" />
+              <span className="h-px flex-1 bg-linear-to-l from-transparent to-gold/60" />
+            </span>
+            <p className="font-display text-sm tracking-[0.14em]">
+              One Soul. <span className="text-ember">Many Expressions.</span>
+            </p>
+          </div>
+          <div className="mt-6 flex items-center justify-between">
             <LanguageSwitch />
             {user ? (
               <div className="flex items-center gap-5 text-xs uppercase tracking-[0.18em]">

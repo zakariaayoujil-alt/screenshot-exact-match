@@ -12,8 +12,11 @@ import { PUBLICATION_CATEGORIES, type PublicationCategory } from "@/lib/permissi
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
+/** The sections a visitor can filter by. Poetry and interviews are not offered on the site. */
+const FILTERS: readonly PublicationCategory[] = PUBLICATION_CATEGORIES.filter((c) => c !== "poetry" && c !== "interviews");
+
 function isCategory(v: unknown): v is PublicationCategory {
-  return typeof v === "string" && (PUBLICATION_CATEGORIES as readonly string[]).includes(v);
+  return typeof v === "string" && (FILTERS as readonly string[]).includes(v);
 }
 
 export const Route = createFileRoute("/discover/")({
@@ -23,7 +26,7 @@ export const Route = createFileRoute("/discover/")({
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(publicationsQuery),
   head: () => ({
-    meta: seo("Discover", "The Teatro Del Alma journal: theatre, music, photography, poetry, interviews and community creations."),
+    meta: seo("Discover", "The Teatro Del Alma journal: theatre, music, photography, artistic stories and community creations."),
   }),
   component: Discover,
   errorComponent: RouteError,
@@ -79,7 +82,7 @@ function Discover() {
       <Container className="pb-20 pt-4 lg:pb-28">
       <nav aria-label={t.nav.discover} className="-mx-5 overflow-x-auto px-5">
         <ul className="flex min-w-max justify-start gap-1 border-b border-border">
-          {([undefined, ...PUBLICATION_CATEGORIES] as const).map((c) => {
+          {[undefined, ...FILTERS].map((c) => {
             const active = c === category;
             return (
               <li key={c ?? "all"}>

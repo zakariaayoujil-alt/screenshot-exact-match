@@ -29,7 +29,7 @@ export function InsideFilm() {
   };
 
   return (
-    <section className="border-t border-border bg-linear-to-r from-primary/25 via-background to-background">
+    <section id="inside" className="scroll-mt-16 lg:scroll-mt-20 border-t border-border bg-linear-to-r from-primary/25 via-background to-background">
       <Container className="grid items-center gap-12 py-20 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-28">
         <div>
           <p className="eyebrow flex items-center gap-3 text-gold">

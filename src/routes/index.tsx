@@ -68,7 +68,7 @@ function Home() {
           </p>
           <div className="rise-in mt-10 [animation-delay:360ms]">
             <Button asChild size="lg">
-              <a href="#explore">{t.home.explore}</a>
+              <a href="#inside">{t.home.explore}</a>
             </Button>
           </div>
         </Container>
